@@ -395,6 +395,29 @@ body {
   color: var(--text-muted);
   font-size: 0.8125rem; // 13pt
   line-height: 1.38;
+
+  &__kitten {
+    display: block;
+    width: clamp(96px, 20vw, 128px);
+    margin: 0 auto var(--space-xs);
+    border-radius: 16px;
+    transition: transform var(--duration-normal) var(--ease-out);
+
+    &:hover {
+      transform: translateY(-4px) rotate(-4deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
 }
 
 // =============================================

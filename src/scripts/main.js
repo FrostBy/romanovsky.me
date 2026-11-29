@@ -53,6 +53,7 @@ const i18n = rosetta({
     telegram: 'Telegram',
     habr: 'Habr Career',
     flru: 'FL.ru',
+    tidy: 'Open Tidy (opens in a new tab)',
   },
   ru: {
     heroName: 'Владислав Романовский',
@@ -77,6 +78,7 @@ const i18n = rosetta({
     telegram: 'Telegram',
     habr: 'Хабр Карьера',
     flru: 'FL.ru',
+    tidy: 'Открыть Tidy (в новой вкладке)',
   }
 })
 
