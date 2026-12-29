@@ -1,0 +1,18 @@
+script.
+  if (location.hostname === 'romanovsky.me') {
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-GP5KR4PBFW'
+    document.head.appendChild(tag)
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () { window.dataLayer.push(arguments) }
+    gtag('js', new Date())
+    gtag('config', 'G-GP5KR4PBFW')
+    window.ym = function () { (ym.a = ym.a || []).push(arguments) }
+    ym.l = Date.now()
+    const metrika = document.createElement('script')
+    metrika.async = true
+    metrika.src = 'https://mc.yandex.ru/metrika/tag.js?id=106161594'
+    document.head.appendChild(metrika)
+    ym(106161594, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:'dataLayer', accurateTrackBounce:true, trackLinks:true})
+  }

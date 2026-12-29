@@ -1,0 +1,45 @@
+{
+  "education": [
+    {
+      "school": {
+        "en": "Yanka Kupala State University of Grodno",
+        "ru": "Гродненский государственный университет имени Янки Купалы"
+      },
+      "location": {
+        "en": "Grodno, Belarus",
+        "ru": "Гродно, Беларусь"
+      },
+      "degree": {
+        "en": "Master's degree, Software of Information Technology",
+        "ru": "Магистр по специальности «Программное обеспечение информационных технологий»"
+      },
+      "start": "2009-09",
+      "end": "2014-06",
+      "url": "https://en.grsu.by/en/"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Introduction to Kubernetes (LFS158)",
+      "issuer": "The Linux Foundation",
+      "id": "LF-eucsih7olu",
+      "date": "2024-06",
+      "url": "https://ti-user-certificates.s3.amazonaws.com/e0df7fbf-a057-42af-8a1f-590912be5460/b21b0dba-5689-4851-b1c2-f591eeb26065-vladislav-romanovsky-a29afc8b-917a-4c62-8be4-5f734f9bd8e1-certificate.pdf"
+    },
+    {
+      "name": "Kubernetes Certified Application Developer (CKAD) with Tests",
+      "issuer": "Udemy",
+      "id": "UC-7eae0a6a-6b1b-405d-9bda-c9a5742c3bf8",
+      "date": "2024-06",
+      "url": "https://www.udemy.com/certificate/UC-7eae0a6a-6b1b-405d-9bda-c9a5742c3bf8/"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Как «на компьютере Мельничка» создают нейронку, которая помогает игрокам в киберспорте",
+      "publisher": "Dev.By",
+      "date": "2018-05-15",
+      "url": "https://dev.by/lenta/main/kak-rebyata-iz-grodno-sozdayut-neyronku-dlya-kibersporta"
+    }
+  ]
+}

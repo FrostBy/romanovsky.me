@@ -20,7 +20,10 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium --only-shell
       - run: pnpm build
+        env:
+          CV_CONTACTS: ${{ secrets.CV_CONTACTS }}
 
       - name: Setup SSH
         run: |

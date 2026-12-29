@@ -1,0 +1,544 @@
+{
+  "jobs": [
+    {
+      "company": "WeKnowGaming",
+      "location": "",
+      "employment": {
+        "en": "Full-time · Remote",
+        "ru": "Полная занятость · Удалённо"
+      },
+      "role": "Senior Member of Technical Staff",
+      "start": "2026-10",
+      "end": null,
+      "sections": [],
+      "technologies": [],
+      "url": "https://www.weknowgaming.eu/",
+      "icon": "weknowgaming.png"
+    },
+    {
+      "company": "Compassly",
+      "location": {
+        "en": "United States",
+        "ru": "США"
+      },
+      "employment": {
+        "en": "Part-time · Remote",
+        "ru": "Частичная занятость · Удалённо"
+      },
+      "role": "Technical Lead",
+      "start": "2025-09",
+      "end": "2026-11",
+      "sections": [
+        {
+          "title": {
+            "en": "Clinical Competency Platform (MedTech / NHS)",
+            "ru": "Clinical Competency Platform (MedTech / NHS)"
+          },
+          "bullets": [
+            {
+              "en": "Led technical work for a team of 10 engineers building a platform for behavioral and clinical care tracking. Made product decisions with the product manager and business analyst.",
+              "ru": "Руководил разработкой платформы для мониторинга поведенческого здоровья и клинической помощи в команде из 10 инженеров. Принимал продуктовые решения вместе с продакт-менеджером и бизнес-аналитиком."
+            },
+            {
+              "en": "Owned the migration from Next.js to NestJS and React with Vite. Reorganized the codebase and converted the single-tenant product to multi-tenant SaaS with isolated data and scalable onboarding.",
+              "ru": "Единолично отвечал за миграцию с Next.js на NestJS и React с Vite. Перестроил кодовую базу и перевёл продукт на мультитенантную SaaS-архитектуру с изоляцией данных, упростив подключение новых клиентов."
+            },
+            {
+              "en": "Replaced ad hoc relationships with a graph module that automatically linked entities using business rules. Built background jobs and real-time pipelines for assessments, reporting and analytics.",
+              "ru": "Заменил разрозненные связи между сущностями графовым модулем, который связывал их автоматически по бизнес-правилам. Реализовал фоновые задачи и обработку данных в реальном времени для отслеживания результатов оценки, отчётности и аналитики."
+            },
+            {
+              "en": "Secured authentication, reduced the attack surface and implemented HIPAA and SOC 2 controls in preparation for certification.",
+              "ru": "Усилил защиту аутентификации, сократил поверхность атаки и внедрил меры контроля HIPAA и SOC 2 при подготовке к сертификации."
+            },
+            {
+              "en": "Introduced unit tests, mentored engineers, managed CI/CD in Bitbucket Pipelines and wrote AWS deployment scripts with DevOps.",
+              "ru": "Внедрил модульные тесты, обучал инженеров, отвечал за CI/CD в Bitbucket Pipelines и вместе с DevOps написал скрипты развёртывания в AWS."
+            },
+            {
+              "en": "Planned and led the rollout of Claude Code to 22 people.",
+              "ru": "Разработал план внедрения Claude Code и организовал переход на него для 22 сотрудников."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "NestJS",
+        "Next.js",
+        "React",
+        "Vite",
+        "TypeScript",
+        "JavaScript",
+        "WebSockets",
+        "Redis",
+        "PostgreSQL",
+        "TypeORM",
+        "Jest",
+        "Sentry",
+        "Bitbucket Pipelines",
+        "AWS",
+        "Claude Code",
+        "Redux",
+        "GCP"
+      ],
+      "url": "https://www.compassly.com/",
+      "via": {
+        "name": "Interexy",
+        "url": "https://interexy.com/",
+        "icon": "interexy.svg"
+      },
+      "icon": "compassly.png"
+    },
+    {
+      "company": "Next Street",
+      "location": {
+        "en": "United States",
+        "ru": "США"
+      },
+      "employment": {
+        "en": "Contract · Remote",
+        "ru": "Контракт · Удалённо"
+      },
+      "role": "Technical Lead",
+      "start": "2025-06",
+      "end": "2026-08",
+      "sections": [
+        {
+          "title": {
+            "en": "Business Growth Platform (SaaS)",
+            "ru": "Business Growth Platform (SaaS)"
+          },
+          "bullets": [
+            {
+              "en": "Led the full-stack team building a multi-tenant SaaS platform connecting US small businesses with public agencies, banks and corporate sponsors. Worked with product and design on architecture and delivery.",
+              "ru": "Руководил фулстек-командой, которая разрабатывала мультитенантную SaaS-платформу для взаимодействия малого бизнеса в США с госучреждениями, банками и корпоративными спонсорами. Согласовывал архитектуру и реализацию с командами продукта и дизайна."
+            },
+            {
+              "en": "Built a configurable form engine with validation, conditional fields and template output. Teams could launch onboarding flows in hours instead of weeks without engineering support.",
+              "ru": "Создал конструктор форм с валидацией, условным отображением полей и выводом по шаблонам. Команды смогли запускать новые сценарии регистрации без участия разработчиков за часы вместо недель."
+            },
+            {
+              "en": "Designed an agentic RAG search for loans, grants, articles and courses using OpenAI and pgvector. It enriched queries with an LLM, retrieved and reranked semantic matches, and generated summaries.",
+              "ru": "Спроектировал агентный RAG-поиск по кредитам, грантам, статьям и курсам на базе OpenAI и pgvector. Реализовал обогащение запросов с помощью LLM, семантический поиск, переранжирование и генерацию кратких описаний."
+            },
+            {
+              "en": "Moved domain-based tenant resolution to the load balancer and let administrators provision tenants without developers.",
+              "ru": "Перенёс определение клиента по домену на балансировщик нагрузки и дал администраторам возможность подключать новых клиентов без разработчиков."
+            },
+            {
+              "en": "Automated production-like test environments for every deployment using sanitized production data and Firebase Auth, speeding up QA and stakeholder reviews.",
+              "ru": "Автоматизировал создание тестовых окружений, близких к продакшену, при каждом развёртывании. Обезличенные данные из продакшена и Firebase Auth ускорили тестирование и проверку изменений заказчиками."
+            },
+            {
+              "en": "Designed databases, refactored legacy code, added Redis caching and ETags, split frontend bundles and removed dead code. Mentored engineers through code reviews, tests and architecture discussions.",
+              "ru": "Проектировал базы данных, проводил рефакторинг, внедрил кеширование в Redis и ETag, разделил фронтенд на чанки и удалил неиспользуемый код. Обучал инженеров на ревью кода, при написании тестов и разборе архитектурных решений."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "NestJS",
+        "React",
+        "Redux",
+        "TypeScript",
+        "JavaScript",
+        "PostgreSQL",
+        "pgvector",
+        "OpenAI",
+        "Redis",
+        "Firebase Auth",
+        "Jest",
+        "Sentry",
+        "GitHub Actions",
+        "AWS",
+        "GCP",
+        "WebSockets",
+        "TypeORM",
+        "AstroJS"
+      ],
+      "url": "https://www.nextstreet.com/",
+      "via": {
+        "name": "Interexy",
+        "url": "https://interexy.com/",
+        "icon": "interexy.svg"
+      },
+      "icon": "nextstreet.png"
+    },
+    {
+      "company": "High-Traffic Fintech Platform",
+      "location": {
+        "en": "European Union",
+        "ru": "Европейский союз"
+      },
+      "employment": {
+        "en": "Contract · Remote",
+        "ru": "Контракт · Удалённо"
+      },
+      "role": "Technical Lead",
+      "start": "2024-05",
+      "end": "2025-07",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Managed mid-level and senior full-stack engineers, handling hiring, mentoring, code reviews, architecture and performance. Spent about 40% of my time writing code and shipping features.",
+              "ru": "Руководил фулстек-разработчиками уровня Middle и Senior. Отвечал за найм, наставничество, ревью кода, архитектуру и производительность. Около 40% времени уделял написанию кода и выпуску новых функций."
+            },
+            {
+              "en": "Introduced SonarQube, automated unit tests and stricter quality gates. Earlier regression detection cut PR cycle time by ~20% and the QA bug rate by ~30%.",
+              "ru": "Внедрил SonarQube, автоматические модульные тесты и более строгие проверки качества. Раннее выявление регрессий сократило цикл работы над PR примерно на 20% и частоту обнаружения ошибок на этапе QA примерно на 30%."
+            },
+            {
+              "en": "Co-led Scrumban with the Scrum Master, prioritized and specified features with product managers, and coordinated delivery with frontend, DevOps and QA teams.",
+              "ru": "Вместе со скрам-мастером выстроил работу по Scrumban. С продакт-менеджерами расставлял приоритеты в бэклоге и описывал функции, а с командами фронтенда, DevOps и QA координировал их выпуск."
+            },
+            {
+              "en": "Reduced task carryover, stabilized delivery velocity and eliminated sprint overruns within 6 months.",
+              "ru": "Сократил перенос задач между спринтами, стабилизировал темп работы и за 6 месяцев свёл к нулю число срывов сроков спринтов."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "NestJS",
+        "MobX",
+        "React.js",
+        "Jest",
+        "SonarQube",
+        "TypeScript",
+        "JavaScript",
+        "WebSockets",
+        "Socket.io",
+        "Drizzle ORM",
+        "Redis",
+        "PostgreSQL",
+        "Terraform",
+        "third-party provider integration"
+      ]
+    },
+    {
+      "company": "EPAM Systems",
+      "location": {
+        "en": "Minsk, Belarus",
+        "ru": "Минск, Беларусь"
+      },
+      "employment": {
+        "en": "Full-time · Remote",
+        "ru": "Полная занятость · Удалённо"
+      },
+      "url": "https://www.epam.com/",
+      "role": "Engineering Manager",
+      "start": "2020-12",
+      "end": "2024-03",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Managed a team of 15, built a subunit and coached engineers into senior and lead roles through 1:1s and performance reviews. Spent 30-50% of my time on hands-on development.",
+              "ru": "Руководил командой из 15 человек, создал подразделение, проводил личные встречи и оценку работы. Помогал инженерам вырасти до Senior и Lead. На разработку тратил 30-50% времени."
+            },
+            {
+              "en": "Built internal hiring, staffing and relocation tools that accelerated operations and saved up to $400k per year.",
+              "ru": "Разработал внутренние инструменты для найма, подбора сотрудников на проекты и релокации. Они ускорили работу и позволили экономить до $400 тыс. в год."
+            },
+            {
+              "en": "Reviewed thousands of candidates across the CIS, Latin America, the EU and India. Conducted technical, management and offer interviews, hired hundreds of engineers and met SLAs even at peak demand.",
+              "ru": "Рассмотрел тысячи кандидатур из СНГ, Латинской Америки, ЕС и Индии. Проводил технические и управленческие интервью, обсуждал предложения о работе, нанял сотни инженеров и соблюдал SLA даже в периоды пиковой нагрузки."
+            },
+            {
+              "en": "Designed hiring processes, a JavaScript skills matrix and a soft skills assessment framework. Analyzed rejected offers and used the findings to revise hiring practices.",
+              "ru": "Разработал процессы найма, матрицу компетенций по JavaScript и систему оценки гибких навыков. Создал модель анализа отказов от предложений о работе и корректировал подходы к найму по результатам анализа."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "Apache Kafka",
+        "Office 365 APIs",
+        "SQLite",
+        "External and Internal APIs",
+        "Angular and React (reverse engineering and injections)",
+        "jQuery",
+        "JavaScript",
+        "TypeScript",
+        "TamperMonkey"
+      ],
+      "icon": "epam.png"
+    },
+    {
+      "company": "EPAM Systems",
+      "location": {
+        "en": "Minsk, Belarus",
+        "ru": "Минск, Беларусь"
+      },
+      "employment": {
+        "en": "Full-time · Remote",
+        "ru": "Полная занятость · Удалённо"
+      },
+      "url": "https://www.epam.com/",
+      "role": "Lead Software Engineer",
+      "start": "2020-02",
+      "end": "2020-12",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Led backend development for an international team building oil exploration tools. Introduced TypeScript and shared JavaScript, Node.js and testing practices with the team.",
+              "ru": "Руководил разработкой бэкенда в международной команде, создававшей инструменты для нефтеразведки. Внедрил TypeScript, делился с коллегами опытом работы с JavaScript и Node.js и практиками тестирования."
+            },
+            {
+              "en": "Simplified environment configuration so engineers relied less on the team lead and DevOps. Automated backups and restores with a reusable module for Google Cloud Storage.",
+              "ru": "Упростил настройку окружения, чтобы инженеры реже обращались за помощью к тимлиду и DevOps. Автоматизировал резервное копирование и восстановление данных с помощью модуля для Google Cloud Storage."
+            },
+            {
+              "en": "Reduced duplication and improved unit tests with shared mocks and normalized data structures. Refactored legacy code into MVCS and later adapted it to a centralized data platform.",
+              "ru": "Сократил дублирование кода и улучшил модульные тесты за счёт общих моков и нормализации структур данных. Перевёл устаревший код на архитектуру MVCS, затем адаптировал его к централизованной платформе данных."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Node.js",
+        "Express.js",
+        "Microsoft Azure",
+        "Google Cloud Platform",
+        "Google Firestore",
+        "Google Cloud Functions",
+        "Google Cloud Storage",
+        "Sequelize",
+        "JavaScript",
+        "TypeScript",
+        "External and Internal APIs",
+        "Swagger",
+        "Jasmine",
+        "Google Datastore",
+        "Kubernetes",
+        "Docker",
+        "Angular 8/9"
+      ],
+      "icon": "epam.png"
+    },
+    {
+      "company": "Vinewood",
+      "location": {
+        "en": "Limassol, Cyprus",
+        "ru": "Лимасол, Кипр"
+      },
+      "employment": {
+        "en": "Freelance · Remote",
+        "ru": "Фриланс · Удалённо"
+      },
+      "role": "Engineering Manager",
+      "start": "2019-04",
+      "end": "2020-02",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Led 3 developers and a designer and co-led 6 QA engineers and game masters. Managed an MMORPG project from planning to launch using Scrum and Kanban in Jira.",
+              "ru": "Руководил 3 разработчиками и дизайнером, совместно с коллегами управлял группой из 6 тестировщиков и гейм-мастеров. Вёл MMORPG-проект от планирования до запуска, используя Scrum и Kanban в Jira."
+            },
+            {
+              "en": "Designed the architecture, roadmap and mechanics for a GTA V roleplay mode on RAGE Multiplayer. Improved client-server communication and performance.",
+              "ru": "Разработал архитектуру, дорожную карту и игровые механики ролевого режима GTA V на RAGE Multiplayer. Оптимизировал клиент-серверное взаимодействие и производительность."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "RAGE Multiplayer",
+        "Node.js",
+        "MongoDB",
+        "Vue.js",
+        "CEF",
+        "SCSS",
+        "HTML5",
+        "Jira",
+        "TypeScript",
+        "React",
+        "Express.js"
+      ],
+      "icon": "vinewood.svg"
+    },
+    {
+      "company": "Oxicore",
+      "icon": "oxicore.jpg",
+      "location": {
+        "en": "Minsk, Belarus",
+        "ru": "Минск, Беларусь"
+      },
+      "employment": {
+        "en": "Part-time · On-site",
+        "ru": "Частичная занятость · В офисе"
+      },
+      "role": "Co-Founder, CTO",
+      "start": "2018-10",
+      "end": "2019-11",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Designed the backend for predicting player lifetime value and retention at a mobile game studio. Built a pipeline to collect and label training data and processed millions of records in real time.",
+              "ru": "В Oxicore Labs спроектировал бэкенд для прогноза LTV и удержания игроков мобильной студии. Настроил сбор и разметку данных для обучения моделей и обработку миллионов записей в реальном времени."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "ClickHouse",
+        "Node.js",
+        "MongoDB",
+        "Python"
+      ]
+    },
+    {
+      "company": "BattleGuru",
+      "location": {
+        "en": "Newark, Delaware, USA",
+        "ru": "Ньюарк, Делавэр, США"
+      },
+      "employment": {
+        "en": "Remote",
+        "ru": "Удалённо"
+      },
+      "url": "https://www.crunchbase.com/organization/battleguru",
+      "role": "CEO",
+      "start": "2017-01",
+      "end": "2019-07",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Founded an AI-driven esports startup, raised pre-seed funding and led the company through multiple pivots to launch. Recruited a team that included former executives and professionals from Wargaming and CERN.",
+              "ru": "Основал киберспортивный стартап на базе ИИ, привлёк инвестиции на стадии pre-seed и довёл продукт до запуска после нескольких смен стратегии. Собрал команду, в которую вошли бывшие топ-менеджеры и специалисты из Wargaming и CERN."
+            },
+            {
+              "en": "Designed the product architecture and built a pipeline to collect, analyze and label data for AI models. Negotiated with investors, esports organizations and iGaming providers and ran ad campaigns and A/B tests.",
+              "ru": "Спроектировал архитектуру продукта, создал конвейер сбора, анализа и разметки данных для ИИ-моделей. Вёл переговоры с инвесторами, киберспортивными организациями и поставщиками iGaming-решений, проводил рекламные кампании и A/B-тесты."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Keras",
+        "TensorFlow",
+        "Redis",
+        "RabbitMQ",
+        "MySQL",
+        "Python",
+        "Node.js",
+        "PHP 7",
+        "AWS",
+        "Azure",
+        "Swagger",
+        "Java (Android)",
+        "LESS",
+        "HTML5",
+        "jQuery",
+        "Laravel",
+        "Microsoft Bot Framework"
+      ],
+      "icon": "battleguru.png"
+    },
+    {
+      "company": "Itransition Group",
+      "location": {
+        "en": "Minsk, Belarus",
+        "ru": "Минск, Беларусь"
+      },
+      "employment": "",
+      "url": "https://www.itransition.com/",
+      "role": "Software Engineer",
+      "start": "2016-10",
+      "end": "2018-08",
+      "sections": [
+        {
+          "title": "",
+          "bullets": [
+            {
+              "en": "Built web applications for Diageo and Wren Kitchens, working directly with clients.",
+              "ru": "Разрабатывал веб-приложения для Diageo и Wren Kitchens, работал напрямую с заказчиками."
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "PHP 7",
+        "MySQL",
+        "Symfony 3/4",
+        "Angular",
+        "JavaScript",
+        "CSS3",
+        "HTML5",
+        "Drupal",
+        "WordPress",
+        "Less"
+      ],
+      "icon": "itransition.png"
+    },
+    {
+      "company": "Freelance",
+      "location": {
+        "en": "Belarus",
+        "ru": "Беларусь"
+      },
+      "employment": "",
+      "role": "Software Engineer",
+      "start": "2009-09",
+      "end": "2018-02",
+      "sections": [],
+      "technologies": []
+    }
+  ],
+  "earlier": [
+    {
+      "text": {
+        "en": "External Consultant - Kubernetes, Service Mesh and AI for Fortune 500 companies and startups. Built a healthcare booking assistant, an AI pipeline for CV processing and integrations for Backstage.",
+        "ru": "Внешний консультант - Kubernetes, Service Mesh и ИИ для компаний Fortune 500 и стартапов. Разработал ассистента для записи на приём, систему обработки резюме с помощью ИИ и интеграции для Backstage."
+      }
+    },
+    {
+      "text": {
+        "en": "Whitelabel Gaming Solutions (NDA), Founder (2015-2016) - platforms with automated Steam transactions.",
+        "ru": "Whitelabel Gaming Solutions (NDA), основатель (2015-2016) - игровые платформы с автоматизацией транзакций через Steam API."
+      }
+    },
+    {
+      "text": {
+        "en": "Private Company, Software Engineer and co-owner (Nov 2013 - Oct 2015) - websites, stores and Minecraft servers for YouTubers.",
+        "ru": "Частная компания, разработчик и совладелец (ноябрь 2013 - октябрь 2015) - сайты, магазины и серверы Minecraft для видеоблогеров."
+      }
+    },
+    {
+      "text": {
+        "en": "Itransition, Software Engineer (Sep 2012 - Nov 2014) - web applications for international clients.",
+        "ru": "Itransition, разработчик ПО (сентябрь 2012 - ноябрь 2014) - веб-приложения для зарубежных клиентов."
+      },
+      "company": "Itransition",
+      "url": "https://www.itransition.com/",
+      "icon": "itransition.png"
+    },
+    {
+      "text": {
+        "en": "Yanka Kupala State University of Grodno, Software Engineer (Sep 2011 - Jun 2012) - web development for Grodno Plus TV.",
+        "ru": "Гродненский государственный университет имени Янки Купалы, разработчик ПО (сентябрь 2011 - июнь 2012) - веб-разработка для телеканала «Гродно Плюс»."
+      },
+      "company": {
+        "en": "Yanka Kupala State University of Grodno",
+        "ru": "Гродненский государственный университет имени Янки Купалы"
+      },
+      "url": "https://en.grsu.by/en/",
+      "icon": "grsu.ico"
+    }
+  ]
+}

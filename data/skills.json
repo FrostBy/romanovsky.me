@@ -1,0 +1,223 @@
+[
+  {
+    "label": {
+      "en": "AI & LLMs",
+      "ru": "ИИ и большие языковые модели"
+    },
+    "items": [
+      "Claude Code",
+      "GitHub Copilot",
+      "Cursor",
+      "Prompt Engineering",
+      "Function Calling / Tool Use",
+      "Agentic Workflows",
+      "Multi-Agent Orchestration",
+      "MCP Integration",
+      "LLM API Integration (OpenAI, Anthropic, Google AI)",
+      "RAG",
+      "Query Enrichment",
+      "LLM Evals",
+      "Claude Code Subagents",
+      "OpenAI API",
+      "Anthropic Claude",
+      "ChatGPT",
+      "TensorFlow",
+      "Keras"
+    ]
+  },
+  {
+    "label": {
+      "en": "Programming Languages",
+      "ru": "Языки программирования"
+    },
+    "items": [
+      "JavaScript",
+      "PHP",
+      "TypeScript",
+      "Go",
+      "Python"
+    ]
+  },
+  {
+    "label": {
+      "en": "Frameworks",
+      "ru": "Фреймворки"
+    },
+    "items": [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "React",
+      "Next.js",
+      "AstroJS",
+      "Vue.js",
+      "Angular",
+      "Yii",
+      "Yii2"
+    ]
+  },
+  {
+    "label": {
+      "en": "Databases & Tools",
+      "ru": "Базы данных и инструменты"
+    },
+    "items": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Google Firestore",
+      "Sequelize",
+      "TypeORM",
+      "Prisma",
+      "pgvector",
+      "SQL",
+      "SQLite",
+      "Drizzle ORM"
+    ]
+  },
+  {
+    "label": {
+      "en": "Frontend & Web Technologies",
+      "ru": "Фронтенд и веб-технологии"
+    },
+    "items": [
+      "React (Hooks)",
+      "React Router",
+      "HTML5",
+      "CSS3",
+      "Sass",
+      "Bootstrap",
+      "Tailwind CSS",
+      "Redux",
+      "Zustand",
+      "Less",
+      "XML"
+    ]
+  },
+  {
+    "label": {
+      "en": "APIs & Auth",
+      "ru": "API, аутентификация и авторизация"
+    },
+    "items": [
+      "REST",
+      "GraphQL",
+      "Swagger",
+      "OAuth2",
+      "JWT",
+      "gRPC",
+      "WebSockets",
+      "Socket.io",
+      "Third-party provider integration"
+    ]
+  },
+  {
+    "label": {
+      "en": "Message Brokers",
+      "ru": "Брокеры сообщений"
+    },
+    "items": [
+      "RabbitMQ",
+      "Apache Kafka",
+      "BullMQ"
+    ]
+  },
+  {
+    "label": {
+      "en": "DevOps & Cloud",
+      "ru": "DevOps и облачные технологии"
+    },
+    "items": [
+      "AWS",
+      "GCP",
+      "Azure",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Microservices",
+      "Grafana",
+      "New Relic",
+      "Sentry",
+      "Helm",
+      "Service Mesh"
+    ]
+  },
+  {
+    "label": {
+      "en": "CI/CD Tools",
+      "ru": "Инструменты CI/CD"
+    },
+    "items": [
+      "Bitbucket Pipelines",
+      "GitLab CI",
+      "GitHub Actions",
+      "SonarQube",
+      "Git",
+      "Bitbucket"
+    ]
+  },
+  {
+    "label": {
+      "en": "Testing Tools",
+      "ru": "Инструменты тестирования"
+    },
+    "items": [
+      "Jest",
+      "Mocha",
+      "Jasmine",
+      "Supertest",
+      "Selenium",
+      "Apache JMeter",
+      "Playwright"
+    ]
+  },
+  {
+    "label": {
+      "en": "Tools",
+      "ru": "Инструменты"
+    },
+    "items": [
+      "Jira",
+      "Confluence",
+      "Miro",
+      "Figma"
+    ]
+  },
+  {
+    "label": {
+      "en": "Software Practices",
+      "ru": "Практики разработки ПО"
+    },
+    "items": [
+      "Software Architecture",
+      "Domain-Driven Design (DDD)",
+      "Event-Driven Architecture",
+      "Design Patterns",
+      "Agile (Scrum, Kanban)",
+      "Solution Architecture"
+    ]
+  },
+  {
+    "label": {
+      "en": "Management",
+      "ru": "Управление"
+    },
+    "items": [
+      "Team Leadership",
+      "Hiring & Onboarding",
+      "Engineering Management",
+      "Project Management",
+      "Release Planning",
+      "Technical Interviewing",
+      "Engineering Operations",
+      "Product-Engineering Collaboration",
+      "Stakeholder Communication",
+      "Process Optimization",
+      "Performance Reviews",
+      "Resource Management",
+      "Backlog Management",
+      "Product Management"
+    ]
+  }
+]

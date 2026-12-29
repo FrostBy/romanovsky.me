@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Compassly",
+    "description": {
+      "en": "Migrated a clinical assessment platform from Next.js to NestJS and React. Turned a single-tenant application into a shared service with isolated data for each organisation.",
+      "ru": "Перенёс платформу для клинических оценок с Next.js на NestJS и React. Адаптировал приложение для нескольких организаций с изоляцией данных каждой из них."
+    },
+    "technologies": [
+      "NestJS",
+      "React",
+      "Vite",
+      "PostgreSQL",
+      "Redis",
+      "WebSockets"
+    ],
+    "url": "https://www.compassly.com/",
+    "icon": "compassly.png"
+  },
+  {
+    "name": "Next Street",
+    "description": {
+      "en": "Designed a search system that helps US small businesses find loans, grants and training. It expands the query, ranks matching resources and generates a summary. Built a configurable form engine that cut the time to launch onboarding flows from weeks to hours.",
+      "ru": "Спроектировал поиск кредитов, грантов и учебных программ для малого бизнеса в США. Система дополняет запрос, ранжирует результаты и составляет краткую сводку. Разработал конструктор форм, который сократил запуск новых сценариев регистрации с недель до часов."
+    },
+    "technologies": [
+      "OpenAI",
+      "RAG",
+      "pgvector",
+      "TypeScript",
+      "React"
+    ],
+    "url": "https://www.nextstreet.com/solution/small-business-resource-platform",
+    "icon": "nextstreet.png"
+  },
+  {
+    "name": "Broadcom · Tanzu Service Mesh",
+    "description": {
+      "en": "As an external engineer for Broadcom, I built services to connect customer clusters to Tanzu Service Mesh, monitor them and manage their configuration.",
+      "ru": "В аутсорсинговой команде для Broadcom разрабатывал сервисы подключения клиентских кластеров к Tanzu Service Mesh, их мониторинга и настройки."
+    },
+    "technologies": [
+      "Kubernetes",
+      "Istio",
+      "TypeScript",
+      "Go"
+    ],
+    "url": "https://blogs.vmware.com/networkvirtualization/2020/03/vmware-tanzu-service-mesh-built-on-vmware-nsx-is-now-available.html/",
+    "icon": "broadcom.png"
+  },
+  {
+    "name": "EPAM Anywhere",
+    "description": {
+      "en": "Co-led the development of a browser extension that grew into an internal application for hiring, staffing and relocation. The tools saved EPAM up to $400,000 a year.",
+      "ru": "Вместе с командой развил браузерное расширение в полноценное внутреннее приложение для найма, подбора специалистов на проекты и релокации. Эти инструменты экономили EPAM до $400 тыс. в год."
+    },
+    "technologies": [
+      "Node.js",
+      "TypeScript",
+      "Office 365 APIs"
+    ],
+    "url": "https://anywhere.epam.com/",
+    "icon": "epam.png"
+  },
+  {
+    "name": "Vinewood",
+    "description": {
+      "en": "Led development of a multiplayer role-playing game from planning to launch. Designed the client-server architecture, worked on game mechanics and coordinated developers, design, QA and game masters.",
+      "ru": "Руководил разработкой многопользовательской ролевой игры от планирования до запуска. Проектировал клиент-серверную архитектуру и игровые механики, координировал разработчиков, дизайнера, тестировщиков и гейм-мастеров."
+    },
+    "technologies": [
+      "RAGE Multiplayer",
+      "Node.js",
+      "MongoDB",
+      "Vue.js",
+      "CEF"
+    ],
+    "icon": "vinewood.svg"
+  },
+  {
+    "name": "BattleGuru",
+    "description": {
+      "en": "Founded an esports startup and raised pre-seed funding. Designed the architecture and data pipeline for models that predicted match outcomes with 80% accuracy and generated betting odds.",
+      "ru": "Основал киберспортивный стартап и привлёк инвестиции на стадии pre-seed. Спроектировал архитектуру и обработку данных для моделей, которые прогнозировали исходы матчей с точностью 80% и рассчитывали коэффициенты."
+    },
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "Node.js",
+      "RabbitMQ"
+    ],
+    "url": "https://www.crunchbase.com/organization/battleguru",
+    "icon": "battleguru.png"
+  }
+]

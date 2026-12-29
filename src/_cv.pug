@@ -1,0 +1,138 @@
+mixin cvLink(label, url)
+  if url
+    a(href=url)= label
+  else
+    = label
+
+mixin cvStack(items)
+  if items.length
+    p.cv__stack
+      strong= t('technologies') + ': '
+      = items.join(', ')
+
+main.cv
+  .cv__page
+    h1= profile.name
+    p.cv__role= profile.role
+    address.cv__contacts
+      span= profile.location
+      a(href='mailto:' + profile.email)= profile.email
+      a(href='tel:' + profile.phone.replace(/[^+\d]/g, ''))= profile.phone
+      a(href=/^https?:\/\//.test(profile.website) ? profile.website : 'https://' + profile.website)= profile.website.replace(/^https?:\/\//, '')
+      a(href=profile.links.linkedin)= profile.links.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+      a(href=profile.links.github) GitHub
+      a(href=profile.links.telegram) Telegram
+
+    section
+      h2= t('summary')
+      each paragraph in profile.summary
+        p= paragraph
+
+    section
+      h2= t('qualifications')
+      ul
+        each qualification in profile.qualifications
+          li= qualification
+
+    section
+      h2= t('skills')
+      dl.cv__skills
+        each group in skills
+          div
+            dt= group.label
+            dd= group.items.join(', ')
+
+  .cv__page
+    section
+      h2= t('experience')
+      each job, index in jobs
+        article(class=index === 4 ? 'cv__continuation' : null)
+          .cv__heading
+            h3
+              +cvLink(job.company, job.url)
+              if job.via
+                = ' ' + t('via') + ' '
+                +cvLink(job.via.name, job.via.url)
+            if job.location || job.employment
+              span= [job.location, job.employment].filter(Boolean).join(' · ')
+          .cv__heading
+            strong= job.role
+            span= job.period
+          each part in job.sections
+            if part.title
+              h4= part.title
+            if part.bullets.length
+              ul
+                each bullet in part.bullets
+                  li= bullet
+          +cvStack(job.technologies)
+
+    section
+      h2= t('earlier')
+      ul
+        each entry in earlier
+          - const start = entry.company && entry.url ? entry.text.indexOf(entry.company) : -1
+          li
+            if start >= 0
+              = entry.text.slice(0, start)
+              +cvLink(entry.company, entry.url)
+              = entry.text.slice(start + entry.company.length)
+            else
+              = entry.text
+
+  .cv__page
+    section
+      h2= t('projects')
+      each project in projects
+        article
+          h3
+            +cvLink(project.name, project.url)
+          p= project.description
+          +cvStack(project.technologies)
+
+    section
+      h2= t('education')
+      each entry in education
+        article
+          .cv__heading
+            h3
+              +cvLink(entry.school, entry.url)
+            span= entry.location
+          .cv__heading
+            strong= entry.degree
+            span= entry.period
+
+    section
+      h2= t('certificates')
+      each certificate in certificates
+        article
+          .cv__heading
+            h3= certificate.name
+            span= certificate.issuer
+          .cv__heading
+            span
+              = 'ID: '
+              +cvLink(certificate.id, certificate.url)
+            span= certificate.period
+
+    section
+      h2= t('languages')
+      p= profile.languages.join(' • ')
+
+    section
+      h2= t('domains')
+      p= profile.domains.join(' • ')
+
+    section
+      h2= t('publications')
+      each publication in publications
+        article
+          h3
+            +cvLink(publication.title, publication.url)
+          .cv__heading
+            strong= publication.publisher
+            span= publication.period
+
+    .cv__consent
+      each paragraph in profile.consent
+        p= paragraph

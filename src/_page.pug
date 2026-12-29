@@ -1,0 +1,98 @@
+- const page = pages[lang]
+- const { profile, jobs, projects, games, skills, t, home, cvUrl, site, earlier, education, certificates, publications } = page
+- const other = lang === 'ru' ? 'en' : 'ru'
+- const pageUrl = isCv ? cvUrl : home
+- const homeLink = lang === 'en' ? '/?lang=en' : home
+- const alternateUrl = isCv ? pages[other].cvUrl : other === 'en' ? '/?lang=en' : pages[other].home
+- const meta = isCv ? page.seo.resume : page.seo.home
+doctype html
+html(lang=lang)
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= meta.title
+    meta(name="title" content=meta.title)
+    meta(name="author" content=profile.name)
+    meta(name="description" content=meta.description)
+    meta(name="robots" content="index, follow")
+    link(rel="canonical" href=site + pageUrl)
+    each item in pages
+      link(rel="alternate" hreflang=item.lang href=site + (isCv ? item.cvUrl : item.home))
+    link(rel="alternate" hreflang="x-default" href=site + (isCv ? pages.en.cvUrl : pages.en.home))
+    link(rel="alternate" type="text/markdown" href=home + 'cv.md')
+    link(rel="alternate" type="application/json" href=home + 'cv.json')
+    link(rel="alternate" type="application/pdf" href=home + 'cv.pdf')
+    meta(property="og:type" content="profile")
+    meta(property="og:url" content=site + pageUrl)
+    meta(property="og:title" content=meta.title)
+    meta(property="og:description" content=meta.og)
+    meta(property="og:locale" content=lang === 'ru' ? 'ru_RU' : 'en_US')
+    meta(property="og:locale:alternate" content=lang === 'ru' ? 'en_US' : 'ru_RU')
+    meta(property="og:image" content=site + meta.image)
+    meta(property="og:image:type" content="image/png")
+    meta(property="og:image:width" content="1200")
+    meta(property="og:image:height" content="630")
+    meta(property="og:image:alt" content=meta.imageAlt)
+    meta(name="twitter:card" content="summary_large_image")
+    meta(name="twitter:url" content=site + pageUrl)
+    meta(name="twitter:title" content=meta.title)
+    meta(name="twitter:description" content=meta.twitter)
+    meta(name="twitter:image" content=site + meta.image)
+    meta(name="twitter:image:alt" content=meta.imageAlt)
+    link(rel="icon" type="image/png" href="/assets/images/avatar.png")
+    link(rel="apple-touch-icon" href="/assets/images/avatar.png")
+    script(type="application/ld+json")!= structuredData(page, isCv)
+    script.
+      (() => {
+        let theme, lang
+        try {
+          theme = localStorage.getItem('theme')
+          lang = localStorage.getItem('lang')
+        } catch {}
+        document.documentElement.dataset.theme = ['light', 'dark'].includes(theme)
+          ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        const explicitEnglish = new URLSearchParams(location.search).get('lang') === 'en'
+        if (location.pathname === '/' && !explicitEnglish && (lang === 'ru' || (!lang && navigator.language.startsWith('ru')))) {
+          location.replace('/ru/' + location.search + location.hash)
+        }
+      })()
+    link(rel="stylesheet" href="/styles/main.scss")
+    if production
+      include _analytics.pug
+  body(data-greeting=t('greeting'))
+    header
+      nav.inner
+        a.logo(href=isCv ? homeLink : '#about' aria-label=profile.name)
+          svg(viewBox="0 0 70 40" aria-hidden="true")
+            path(fill="currentColor" d="M0 4h9l9 23L28 4h9L23 36H13zm40 0h12c16 0 17 18 7 21l9 11H57L46 20h6c5 0 6-9 0-9h-5L36 36h-9z")
+            circle(cx="66" cy="6" r="3.5" fill="var(--acc)")
+        .menu
+          if isCv
+            a(href=homeLink)= t('home')
+          else
+            each key in ['about', 'experience', 'projects', 'skills', 'contact']
+              a(href='#' + key aria-current=key === 'about' ? 'location' : null)= t(key)
+        .tools
+          a.lang-switch(href=alternateUrl hreflang=other lang=other aria-label=other === 'en' ? 'English' : 'Русский')= other.toUpperCase()
+          button.theme(type="button" aria-label=t('theme') title=t('theme'))
+            svg.sun(viewBox="0 0 24 24" aria-hidden="true")
+              circle(cx="12" cy="12" r="4.25")
+              path(d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5")
+            svg.moon(viewBox="0 0 24 24" aria-hidden="true")
+              path(d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z")
+          if isCv
+            button.outline(type="button" data-print)= t('print')
+          button.outline(type="button" data-copy=home + 'cv.md' data-copied=t('copied') data-error=t('copyError'))
+            span(aria-live="polite")= t('copy')
+          a.outline.download(href=home + 'cv.pdf' download='Vladislav_Romanovsky_CV' + (lang === 'ru' ? '_RU' : '') + '.pdf')
+            svg.ico(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+              path(d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5")
+            span= t('download')
+    if isCv
+      include _cv.pug
+    else
+      include _portfolio.pug
+    if production
+      noscript
+        img(src="https://mc.yandex.ru/watch/106161594" style="position:absolute; left:-9999px" alt="")
+    script(type="module" src="/scripts/main.js")

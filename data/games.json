@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Tidy",
+    "url": "https://tidy.romanovsky.me/",
+    "icon": "/assets/images/kitten.webp",
+    "type": {
+      "en": "Browser game",
+      "ru": "Браузерная игра"
+    }
+  },
+  {
+    "name": "Satisfaction",
+    "url": "https://satisfaction.romanovsky.me/",
+    "icon": "/assets/images/satisfaction.webp",
+    "type": {
+      "en": "Browser game",
+      "ru": "Браузерная игра"
+    }
+  }
+]

@@ -1,0 +1,41 @@
+doctype html
+html(lang=lang)
+  head
+    meta(charset="utf-8")
+    style.
+      body {
+        --sky: #66d9ff;
+        --acc: var(--sky);
+        margin: 0;
+        background: #181a1e;
+        color: #f6f7fa;
+        font: 600 30px Arial, sans-serif;
+      }
+      main {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        display: flex;
+        align-items: center;
+        padding: 58px 40px 58px 72px;
+      }
+      .copy { flex: 1; }
+      .domain { color: var(--sky); letter-spacing: -.03em; }
+      h1 { margin: 38px 0 32px -5px; font-size: 88px; line-height: .98; letter-spacing: -.065em; }
+      h1 span { color: var(--sky); }
+      p { font-size: 36px; line-height: 1.24; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+      .portrait { width: 510px; flex: none; }
+      .resume { background: #f7f9fc; color: #17202f; --acc: #00688e; }
+      .resume .domain, .resume h1 span { color: var(--acc); }
+      .resume .stars { fill: var(--acc); }
+  body
+    main(class=isCv ? 'resume' : 'home')
+      .copy
+        .domain= profile.website + (isCv ? cvUrl : home)
+        h1
+          = profile.name.split(' ')[0]
+          br
+          = profile.name.split(' ').slice(1).join(' ')
+          span .
+        p= (isCv ? t('cv') + ' · ' : '') + seo.home.role.replaceAll('-', '‑')
+      include ../src/_portrait.svg

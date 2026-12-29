@@ -1,0 +1,98 @@
+.portrait {
+  .head {
+    transform-origin: 260px 251px;
+    transform: rotate(var(--turn, 0deg));
+  }
+
+  .pupil {
+    transform: translate(var(--gx, 0px), var(--gy, 0px));
+  }
+
+  .blink,
+  .eyelids,
+  .irisLayer {
+    transform-origin: 366px 333px;
+  }
+
+  .brows {
+    transform-origin: 364px 304px;
+  }
+
+  [data-theme="light"] & .stars {
+    fill: var(--acc);
+  }
+
+  html[data-expression="smile"] & {
+    .brows {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    .eyelids {
+      transform: scaleY(.93);
+    }
+
+    .irisLayer {
+      transform: scaleY(1.075);
+    }
+
+    .smile {
+      opacity: 1;
+    }
+  }
+
+  html[data-expression="joy"] & {
+    .head {
+      transform: translateY(-4px) rotate(calc(var(--turn, 0deg) - 2deg));
+    }
+
+    .brows {
+      transform: translateY(-14px) rotate(1deg);
+    }
+
+    .eyelids {
+      transform: scaleY(1.19);
+    }
+
+    .irisLayer {
+      transform: scaleY(.84);
+    }
+
+    .joy {
+      opacity: 1;
+    }
+  }
+
+  html:is([data-expression="smile"], [data-expression="joy"]) & .calm {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blink {
+      animation: portrait-blink 6.4s infinite;
+    }
+
+    .head,
+    .brows,
+    .eyelids,
+    .irisLayer {
+      transition: transform .22s ease-out;
+    }
+
+    .pupil {
+      transition: transform .12s;
+    }
+
+    .mouth > g {
+      transition: opacity .13s;
+    }
+  }
+}
+
+@keyframes portrait-blink {
+  0%, 53%, 56%, 100% {
+    transform: scaleY(1);
+  }
+  54%, 55% {
+    transform: scaleY(.04);
+  }
+}

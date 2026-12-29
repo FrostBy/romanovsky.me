@@ -1,0 +1,140 @@
+{
+  "name": {
+    "en": "Vladislav Romanovsky",
+    "ru": "Владислав Романовский"
+  },
+  "role": {
+    "en": "AI Product Engineer | Technical Lead | TypeScript, Node.js, React | LLMs, RAG & Automation",
+    "ru": "AI Product Engineer | Технический лидер | TypeScript, Node.js, React | LLM, RAG и автоматизация"
+  },
+  "location": {
+    "en": "Minsk, Belarus",
+    "ru": "Минск, Беларусь"
+  },
+  "website": "romanovsky.me",
+  "links": {
+    "github": "https://github.com/FrostBy/",
+    "linkedin": "https://www.linkedin.com/in/vladislav-romanovsky/",
+    "telegram": "https://t.me/VladRomanovsky",
+    "habr": "https://career.habr.com/vladromanovsky",
+    "flru": "https://www.fl.ru/users/frostby/portfolio/"
+  },
+  "summary": [
+    {
+      "en": "I'm a software engineer and technical lead with 15+ years in development and 8 years in engineering management. I specialise in backend architecture and development, with experience across the full stack.",
+      "ru": "Я разработчик и технический лидер. Более 15 лет занимаюсь разработкой ПО, 8 лет управляю инженерными командами. Специализируюсь на архитектуре и разработке бэкенда, работаю и с фронтендом."
+    },
+    {
+      "en": "I've founded and run businesses, combining product ownership, metrics, team leadership and hands-on development. I work directly with clients and product teams, taking responsibility for technical decisions and delivery.",
+      "ru": "Основывал компании и управлял ими. Отвечал за продукт и его метрики, руководил командами и сам писал код. Работаю напрямую с клиентами и продуктовыми командами, принимаю технические решения и отвечаю за выпуск продукта."
+    },
+    {
+      "en": "I build AI applications for data analytics, CV processing and business automation, including assistants and RAG search with query enrichment and evals. I develop custom agent harnesses for multi-agent workflows and LLM orchestration. My experience also covers predictive systems and image/video/audio generation pipelines.",
+      "ru": "Создаю ИИ-приложения для аналитики данных, обработки резюме и автоматизации бизнеса, в том числе ассистентов и RAG-поиск с обогащением запросов и оценкой качества. Разрабатываю инструменты для совместной работы нескольких агентов и оркестрации языковых моделей. Также работал с прогнозными системами и автоматизацией генерации изображений, видео и аудио."
+    }
+  ],
+  "qualifications": [
+    {
+      "en": "Leadership & Team Management: Led cross-functional teams of up to 15, driving delivery and engineering culture through Management 3.0, DORA, and SPACE frameworks.",
+      "ru": "Лидерство и управление командами: руководил кросс-функциональными командами до 15 человек, применял Management 3.0, DORA и SPACE для организации поставки продуктов и развития инженерной культуры."
+    },
+    {
+      "en": "Engineering Excellence: 15+ years across full SDLC with focus on back-end architecture, DDD, and event-driven systems.",
+      "ru": "Инженерная экспертиза: 15+ лет работы на всех этапах жизненного цикла ПО. Основные направления - архитектура бэкенда, предметно-ориентированное проектирование (DDD) и событийные системы."
+    },
+    {
+      "en": "Operations & Hiring: Former Operations and Hiring Manager at EPAM Anywhere — built hiring pipelines and optimized engineering processes.",
+      "ru": "Операционное управление и найм: в должности руководителя операционной деятельности и найма в EPAM Anywhere выстроил процессы подбора сотрудников и оптимизировал процессы разработки."
+    },
+    {
+      "en": "Project Management: Delivered software products on time using Agile (Scrum, Kanban) with hands-on technical involvement.",
+      "ru": "Управление проектами: выпускал программные продукты в срок, применял Agile (Scrum, Kanban) и лично участвовал в разработке."
+    },
+    {
+      "en": "AI-Augmented Development: Accelerating delivery with agentic coding tools (Claude Code, Cursor, Copilot), prompt engineering, and multi-agent workflows.",
+      "ru": "Разработка с помощью ИИ: ускоряю выпуск продуктов с помощью ИИ-агентов для работы с кодом (Claude Code, Cursor, Copilot), промпт-инжиниринга и совместной работы нескольких агентов."
+    }
+  ],
+  "languages": [
+    {
+      "en": "English - C1",
+      "ru": "Английский - C1"
+    },
+    {
+      "en": "Russian - Native",
+      "ru": "Русский - родной"
+    },
+    {
+      "en": "Belarusian - Native",
+      "ru": "Белорусский - родной"
+    },
+    {
+      "en": "Polish - Professional working proficiency",
+      "ru": "Польский - профессиональное владение"
+    },
+    {
+      "en": "Ukrainian - Limited working proficiency",
+      "ru": "Украинский - продвинутое владение"
+    }
+  ],
+  "domains": [
+    {
+      "en": "Oil & Energy",
+      "ru": "Нефтяная промышленность и энергетика"
+    },
+    {
+      "en": "Gaming & iGaming",
+      "ru": "Игры и iGaming"
+    },
+    {
+      "en": "Sports & eSports",
+      "ru": "Спорт и киберспорт"
+    },
+    {
+      "en": "Media & Multimedia",
+      "ru": "Медиа и мультимедиа"
+    },
+    {
+      "en": "SaaS",
+      "ru": "SaaS"
+    },
+    {
+      "en": "Telecom",
+      "ru": "Телекоммуникации"
+    },
+    {
+      "en": "MedTech",
+      "ru": "Медицинские технологии"
+    },
+    {
+      "en": "Education & E-learning",
+      "ru": "Образование и онлайн-обучение"
+    },
+    {
+      "en": "Enterprise",
+      "ru": "Корпоративный сектор"
+    },
+    {
+      "en": "E-commerce",
+      "ru": "Электронная коммерция"
+    },
+    {
+      "en": "Government & Public Sector",
+      "ru": "Государственное управление и госсектор"
+    },
+    {
+      "en": "Artificial Intelligence",
+      "ru": "Искусственный интеллект"
+    }
+  ],
+  "consent": [
+    {
+      "en": "I authorize the processing of personal data contained within my CV, according to GDPR (EU) 2016/679, Article 6.1(a).",
+      "ru": "Даю согласие на обработку персональных данных, содержащихся в моём резюме, в соответствии с подпунктом «a» пункта 1 статьи 6 Общего регламента ЕС о защите данных (GDPR) 2016/679."
+    },
+    {
+      "en": "I also consent to processing of my personal data for the purposes of any future recruitment processes.",
+      "ru": "Также даю согласие на обработку моих персональных данных для участия в любых будущих процедурах подбора персонала."
+    }
+  ]
+}
