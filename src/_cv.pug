@@ -117,11 +117,24 @@ main.cv
 
     section
       h2= t('languages')
-      p= profile.languages.join(' • ')
+      if printPdf
+        p= profile.languages.join(' • ')
+      else
+        dl.cv__languages
+          each entry in profile.languages
+            - const [language, level] = entry.split(' - ')
+            div
+              dt= language
+              dd= level
 
     section
       h2= t('domains')
-      p= profile.domains.join(' • ')
+      if printPdf
+        p= profile.domains.join(' • ')
+      else
+        ul.cv__domains
+          each domain in profile.domains
+            li= domain
 
     section
       h2= t('publications')

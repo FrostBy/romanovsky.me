@@ -125,6 +125,28 @@
     font-size: .85em;
   }
 
+  @media screen {
+    &__languages div {
+      display: grid;
+      grid-template-columns: minmax(7em, 25%) 1fr;
+      gap: 1em;
+      align-items: baseline;
+      padding-block: .4em;
+    }
+
+    &__languages div + div { border-top: 1px solid var(--line); }
+    &__languages dt { font-weight: 600; }
+    &__languages dd { color: var(--sub); }
+
+    &__domains {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55em 2.5em;
+
+      li + li { margin: 0; }
+    }
+  }
+
   @media screen and (max-width: 640px) {
     padding: 2rem 0 3rem;
     font-size: 1rem;
@@ -133,6 +155,8 @@
       display: flex;
       flex-direction: column;
     }
+
+    &__domains { grid-template-columns: 1fr; }
   }
 }
 
@@ -240,6 +264,15 @@
 
     &__consent {
       margin-top: 8pt;
+    }
+
+    &__languages, ul.cv__domains {
+      padding: 0;
+      break-inside: avoid;
+
+      div, dt, dd, li { display: inline; }
+      dt::after { content: ' - '; }
+      div + div::before, li + li::before { content: ' • '; }
     }
   }
 }

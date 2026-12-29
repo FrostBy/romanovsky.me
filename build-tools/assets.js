@@ -8,7 +8,7 @@ import { chromiumPath, renderPdf } from './pdf.js'
 const TYPES = { md: 'text/markdown', txt: 'text/plain', json: 'application/json', xml: 'application/xml' }
 
 async function buildPdf(page) {
-  const cv = pug.renderFile(resolve('src/_cv.pug'), page)
+  const cv = pug.renderFile(resolve('src/_cv.pug'), { ...page, printPdf: true })
   const html = `<!doctype html><html lang="${page.lang}"><head><meta charset="utf-8"></head><body>${cv}</body></html>`
   return renderPdf(html, compile('src/styles/main.scss').css, {
     author: page.profile.name,
