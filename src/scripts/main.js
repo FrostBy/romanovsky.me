@@ -3,8 +3,9 @@ const root = document.documentElement
 function savePreference(key, value) {
   try {
     localStorage.setItem(key, value)
+    return localStorage.getItem(key) === value
   } catch {
-    // Switching still works when storage is disabled.
+    return false
   }
 }
 
@@ -45,9 +46,19 @@ function initLanguage() {
 
   syncHash()
   window.addEventListener('hashchange', syncHash)
-  link.addEventListener('click', () => {
-    savePreference('lang', link.hreflang || (root.lang === 'en' ? 'ru' : 'en'))
-  })
+  for (const target of document.querySelectorAll('a.lang-switch, nav a[href="/"]')) {
+    target.addEventListener('click', () => {
+      const saved = savePreference('lang', target.hreflang || 'en')
+      if (saved || target.pathname !== '/') return
+
+      // The destination consumes this one-time hint before rendering, even without a referrer.
+      const href = target.href
+      const url = new URL(href)
+      url.searchParams.set('lang', 'en')
+      target.href = url.href
+      setTimeout(() => { target.href = href }, 0)
+    })
+  }
 }
 
 function initMenu() {

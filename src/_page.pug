@@ -2,8 +2,7 @@
 - const { profile, jobs, projects, games, skills, t, home, cvUrl, site, earlier, education, certificates, publications } = page
 - const other = lang === 'ru' ? 'en' : 'ru'
 - const pageUrl = isCv ? cvUrl : home
-- const homeLink = lang === 'en' ? '/?lang=en' : home
-- const alternateUrl = isCv ? pages[other].cvUrl : other === 'en' ? '/?lang=en' : pages[other].home
+- const alternateUrl = isCv ? pages[other].cvUrl : pages[other].home
 - const meta = isCv ? page.seo.resume : page.seo.home
 doctype html
 html(lang=lang)
@@ -51,8 +50,16 @@ html(lang=lang)
         } catch {}
         document.documentElement.dataset.theme = ['light', 'dark'].includes(theme)
           ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        const explicitEnglish = new URLSearchParams(location.search).get('lang') === 'en'
-        if (location.pathname === '/' && !explicitEnglish && (lang === 'ru' || (!lang && navigator.language.startsWith('ru')))) {
+        if (location.pathname !== '/') return
+        const url = new URL(location.href)
+        if (url.searchParams.get('lang') === 'en') {
+          url.searchParams.delete('lang')
+          history.replaceState({ ...history.state, explicitEnglish: true }, '', url)
+          return
+        }
+        // A link from the Russian page or the English CV already selects English.
+        if (history.state?.explicitEnglish || document.referrer.startsWith(location.origin + '/')) return
+        if (lang === 'ru' || (!lang && navigator.language.startsWith('ru'))) {
           location.replace('/ru/' + location.search + location.hash)
         }
       })()
@@ -62,13 +69,13 @@ html(lang=lang)
   body(data-greeting=t('greeting'))
     header
       nav.inner
-        a.logo(href=isCv ? homeLink : '#about' aria-label=profile.name)
+        a.logo(href=isCv ? home : '#about' aria-label=profile.name)
           svg(viewBox="0 0 70 40" aria-hidden="true")
             path(fill="currentColor" d="M0 4h9l9 23L28 4h9L23 36H13zm40 0h12c16 0 17 18 7 21l9 11H57L46 20h6c5 0 6-9 0-9h-5L36 36h-9z")
             circle(cx="66" cy="6" r="3.5" fill="var(--acc)")
         .menu
           if isCv
-            a(href=homeLink)= t('home')
+            a(href=home)= t('home')
           else
             each key in ['about', 'experience', 'projects', 'skills', 'contact']
               a(href='#' + key aria-current=key === 'about' ? 'location' : null)= t(key)
