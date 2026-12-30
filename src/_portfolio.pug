@@ -118,7 +118,13 @@ main.inner
             p.stack= project.technologies.join(', ')
 
   section.band#skills
-    h2.section-title= t('skills')
+    div
+      h2.section-title= t('skills')
+      button.terminal(type="button" aria-haspopup="dialog" aria-controls="term")
+        svg(viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true")
+          rect(x="1" y="3" width="22" height="18" rx="4")
+          path(d="m6 8 4 4-4 4m7 0h5")
+        = t('terminal')
     dl.skills
       each skill in skills
         div
@@ -136,3 +142,21 @@ main.inner
 footer.inner.foot
   span © #{profile.name}
   a(href="#about") #{t('backToTop')} ↑
+
+dialog#term(aria-labelledby="terminal-title" data-unknown=t('terminalUnknown'))
+  .modalhead
+    h2#terminal-title= t('terminal')
+    button.close(type="button" aria-label=t('terminalClose')) ×
+  .inside
+    pre#log(role="log" aria-live="polite")= t('terminalPrompt')
+    form#console.flex
+      label(for="command") vlad:~$
+      input#command(autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="60" autofocus)
+
+dialog#screen(aria-label=t('terminalReboot'))
+  .stage
+    .face
+    .strip
+    pre.events(data-removed=t('terminalRemoved'))
+  .beam
+  .boot= t('terminalReboot')

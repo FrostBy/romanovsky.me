@@ -22,7 +22,7 @@
     fill: var(--acc);
   }
 
-  html[data-expression="smile"] & {
+  html[data-expression="smile"] &:not(.alarmed, .annoyed) {
     .brows {
       transform: translateY(-4px) rotate(-1deg);
     }
@@ -40,7 +40,7 @@
     }
   }
 
-  html[data-expression="joy"] & {
+  html[data-expression="joy"] &:not(.alarmed, .annoyed) {
     .head {
       transform: translateY(-4px) rotate(calc(var(--turn, 0deg) - 2deg));
     }
@@ -66,8 +66,30 @@
     opacity: 0;
   }
 
+  &:is(.alarmed, .annoyed) .mouth > g {
+    display: none;
+  }
+
+  &.alarmed {
+    .head { transform: rotate(-5deg) translateY(-5px); }
+    .brows { transform: translateY(-17px); }
+    .eyelids { transform: scaleY(1.19); }
+    .irisLayer { transform: scaleY(.84); }
+    .pupil { transform: translate(-3px, 1.5px); }
+    .gasp { opacity: 1; }
+  }
+
+  &.annoyed {
+    .head { transform: rotate(5deg); }
+    .brows { transform: translateY(8px) rotate(-5deg); }
+    .eyelids { transform: scaleY(.78); }
+    .irisLayer { transform: scaleY(1.28); }
+    .pupil { transform: none; }
+    .frown { opacity: 1; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .blink {
+    &:not(.alarmed, .annoyed) .blink {
       animation: portrait-blink 6.4s infinite;
     }
 

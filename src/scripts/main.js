@@ -1,3 +1,5 @@
+import { initTerminal } from './terminal.js'
+
 const root = document.documentElement
 
 function savePreference(key, value) {
@@ -179,6 +181,7 @@ initTheme()
 initLanguage()
 initMenu()
 initPortrait()
+initTerminal()
 initCopy()
 document.querySelector('[data-print]')?.addEventListener('click', () => window.print())
 

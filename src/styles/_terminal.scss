@@ -1,0 +1,247 @@
+@media screen {
+  html.alt {
+    --bg: #171320;
+    --panel: #241d30;
+    --acc: #fdbb65;
+    --sky: #fdbb65;
+    --line: #42384e;
+
+    &[data-theme="light"] {
+      --bg: #fff9ee;
+      --ink: #30261f;
+      --acc: #99450a;
+      --panel: #fffdf9;
+      --line: #deccbe;
+    }
+  }
+
+  body:has(#term[open], #screen[open]) {
+    overflow: hidden;
+  }
+}
+
+.terminal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--acc);
+  font: 16px Consolas, monospace;
+
+  svg { width: 26px; height: 26px; }
+
+  @media (max-width: 760px) {
+    margin: 0 0 26px;
+  }
+}
+
+#term {
+  width: min(510px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  padding: 0;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+
+  &::backdrop {
+    background: #08090bc9;
+    backdrop-filter: blur(8px);
+  }
+
+  .modalhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    padding: 18px 25px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+
+    h2 { font-size: 21px; letter-spacing: -.03em; }
+  }
+
+  .close {
+    font-size: 27px;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+
+  .inside { padding: 26px; }
+
+  @media (max-width: 760px), (max-height: 420px) {
+    .modalhead { padding: 12px 16px; }
+    .modalhead h2 { font-size: 17px; }
+    .inside { padding: 20px; }
+  }
+}
+
+#log, #console, #command {
+  font: 16px/1.5 Consolas, monospace;
+}
+
+#log {
+  margin: 0 0 16px;
+  color: #dbdfe3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: min(38dvh, max(3em, 90dvh - 146px));
+  overflow: auto;
+
+  [data-theme="light"] & { color: var(--ink); }
+}
+
+#console {
+  color: var(--acc);
+
+  &:focus-within { box-shadow: 0 1px var(--acc); }
+}
+
+#command {
+  min-width: 0;
+  width: 100%;
+  padding: 0 0 0 12px;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--ink);
+}
+
+#screen[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: #030406;
+  color: #b9f4d0;
+  font: clamp(15px, 2.4vw, 27px)/1.5 Consolas, monospace;
+
+  &::backdrop { background: #030406; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px);
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .face {
+    width: min(37dvh, 64vw, max(0px, 95dvh - 150px));
+
+    .portrait { width: 100%; height: auto; overflow: visible; }
+  }
+
+  .strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .25em min(1em, 2.5vw);
+    font: 500 clamp(12px, 2vw, 20px) 'Segoe UI', sans-serif;
+  }
+
+  .gone { opacity: 0; transform: translateY(6px); }
+
+  .events {
+    margin: 0;
+    width: max-content;
+    max-width: 94%;
+    min-height: 9em;
+    font: clamp(13px, 1.8dvh, 19px)/1.5 Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    i { color: var(--acc); font-style: normal; }
+  }
+
+  .beam {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    box-shadow: 0 0 20px #b3ebff, 0 0 6px #fff;
+    background: white;
+    opacity: 0;
+  }
+
+  .boot {
+    position: absolute;
+    opacity: 0;
+    text-shadow: 0 0 11px #74edac99;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      background: currentColor;
+      width: .52em;
+      height: 1em;
+      vertical-align: -.13em;
+      margin-left: .4em;
+    }
+  }
+
+  &.restart .boot { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.off .stage { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gone { transition: opacity .13s, transform .13s; }
+    &.off .stage { animation: crt-shutdown .58s cubic-bezier(.78, 0, .7, 1) forwards; }
+    &.off .beam { animation: crt-beam .55s .52s ease-out forwards; }
+    &.restart .boot::after { animation: terminal-cursor .6s steps(2) infinite; }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .alt .galaxy {
+    animation: galaxy-drift 10s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+}
+
+@keyframes galaxy-drift {
+  to { transform: rotate(12deg); }
+}
+
+@keyframes crt-shutdown {
+  0% { transform: scale(1); }
+  70% { transform: scale(1.03, .22); filter: brightness(1.6); }
+  100% { transform: scale(1, .002); filter: brightness(4); opacity: 0; }
+}
+
+@keyframes crt-beam {
+  0% { opacity: 0; }
+  10% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(.008, 1.5); }
+  100% { opacity: 0; transform: scale(.001, .1); }
+}
+
+@keyframes terminal-cursor {
+  50% { opacity: 0; }
+}

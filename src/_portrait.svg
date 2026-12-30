@@ -82,5 +82,8 @@
   <path d="M321 447C346 454 386 454 410 447Q406 453 399 457Q364 463 331 457Q324 452 321 447Z" fill="#fff9ee"/>
   <path d="M344 469Q365 460 387 469Q366 479 344 469Z" fill="#dd8177"/>
   <path d="M308 448Q309 440 316 439M415 439Q421 439 423 447" fill="none" stroke="#ad694e" stroke-width="2.5" opacity=".78"/>
-</g></g>
+</g>
+<ellipse class="gasp" opacity="0" cx="365" cy="454" rx="14" ry="12.5" fill="#68362f" stroke="#ac6252" stroke-width="3"/>
+<path class="frown" opacity="0" fill="none" stroke="#733b30" stroke-width="3.5" d="M329 461Q361 444 401 459"/>
+</g>
 </g></g></g></svg>
