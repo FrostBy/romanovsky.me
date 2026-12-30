@@ -48,21 +48,37 @@ function pageData(lang) {
   }
   requireFields(page.profile, ['name', 'role', 'location', 'phone', 'email', 'website'])
   for (const list of [page.profile.summary, page.profile.qualifications, page.profile.languages,
-    page.profile.domains, page.profile.consent, page.jobs, page.earlier, page.skills, page.education,
+    page.profile.domains, page.profile.consent, page.jobs, page.independentWork, page.skills, page.education,
     page.certificates, page.projects, page.games, page.publications]) {
     if (!Array.isArray(list) || !list.length) throw new Error('Empty CV section')
   }
   page.profile.about = page.profile.summary[0]
-  for (const item of [...page.jobs, ...page.education]) {
-    const end = item.end === null ? t('present') : month(item.end, lang)
-    item.period = month(item.start, lang) + ' - ' + end
-    if (item.end && item.start > item.end) throw new Error('Reversed CV dates')
+  function period({ start, end }) {
+    if (end && start > end) throw new Error('Reversed CV dates')
+    return month(start, lang) + ' - ' + (end === null ? t('present') : month(end, lang))
   }
   for (const job of page.jobs) {
-    requireFields(job, ['role', 'company'])
-    if (job.sections.some(s => !s.bullets.length)) throw new Error('Empty job details')
+    requireFields(job, ['company'])
+    if (!job.positions.length) throw new Error('Missing company positions')
+    for (const position of job.positions) {
+      requireFields(position, ['role'])
+      position.period = period(position)
+      if (position.sections.some(s => !s.bullets.length)) throw new Error('Empty job details')
+    }
+    job.positions.sort((a, b) => b.start.localeCompare(a.start))
+    job.start = job.positions.at(-1).start
+    job.end = job.positions[0].end
+    job.period = period(job)
   }
-  for (const entry of page.education) requireFields(entry, ['school', 'degree', 'location'])
+  page.jobs.sort((a, b) => b.start.localeCompare(a.start))
+  for (const work of page.independentWork) {
+    requireFields(work, ['title', 'role', 'description'])
+    if ('start' in work || 'end' in work) work.period = period(work)
+  }
+  for (const entry of page.education) {
+    requireFields(entry, ['school', 'degree', 'location'])
+    entry.period = period(entry)
+  }
   for (const cert of page.certificates) {
     requireFields(cert, ['name', 'issuer', 'id'])
     cert.period = month(cert.date, lang)
@@ -77,13 +93,9 @@ function pageData(lang) {
       dateStyle: 'long', timeZone: 'UTC'
     }).format(new Date(publication.date))
   }
-  for (const item of page.earlier) {
-    requireFields(item, ['text'])
-    if (item.url && (!item.company || !item.text.includes(item.company))) throw new Error('Unmatched employer link')
-  }
   const employers = page.jobs.map(job => job.via).filter(Boolean)
   for (const company of employers) requireFields(company, ['name', 'url'])
-  for (const item of [...page.projects, ...page.games, ...page.jobs, ...employers, ...page.earlier,
+  for (const item of [...page.projects, ...page.games, ...page.jobs, ...employers,
     ...page.education, ...page.publications, ...page.certificates]) {
     if (item.url && new URL(item.url).protocol !== 'https:') throw new Error('Invalid external URL')
   }

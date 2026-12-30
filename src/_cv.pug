@@ -42,7 +42,7 @@ main.cv
             dt= group.label
             dd= group.items.join(', ')
 
-  .cv__page
+  .cv__page.cv__career
     section
       h2= t('experience')
       each job, index in jobs
@@ -55,32 +55,34 @@ main.cv
                 +cvLink(job.via.name, job.via.url)
             if job.location || job.employment
               span= [job.location, job.employment].filter(Boolean).join(' · ')
-          .cv__heading
-            strong= job.role
-            span= job.period
-          each part in job.sections
-            if part.title
-              h4= part.title
-            if part.bullets.length
-              ul
-                each bullet in part.bullets
-                  li= bullet
-          +cvStack(job.technologies)
+          each position in job.positions
+            .cv__position
+              .cv__heading
+                strong= position.role
+                span= position.period
+              each part in position.sections
+                if part.title
+                  h4= part.title
+                if part.bullets.length
+                  ul
+                    each bullet in part.bullets
+                      li= bullet
+              +cvStack(position.technologies)
 
+  .cv__page.cv__additional
     section
-      h2= t('earlier')
-      ul
-        each entry in earlier
-          - const start = entry.company && entry.url ? entry.text.indexOf(entry.company) : -1
-          li
-            if start >= 0
-              = entry.text.slice(0, start)
-              +cvLink(entry.company, entry.url)
-              = entry.text.slice(start + entry.company.length)
-            else
-              = entry.text
+      h2= t('independentWork')
+      each entry in independentWork
+        article.cv__independent
+          .cv__heading
+            h3
+              = entry.title
+              if entry.role
+                = ' · ' + entry.role
+            if entry.location || entry.period
+              span= [entry.location, entry.period].filter(Boolean).join(' · ')
+          p= entry.description
 
-  .cv__page
     section
       h2= t('projects')
       each project in projects

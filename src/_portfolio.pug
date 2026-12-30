@@ -11,7 +11,7 @@ mixin portfolioName(name, url, icon)
 
 mixin jobHeading(job)
   span
-    strong= job.role
+    strong= job.positions.map(position => position.role).reverse().join(' → ')
     if job.company
       em
         +portfolioName(job.company, job.url, job.icon)
@@ -65,7 +65,8 @@ main.inner
     .jobs
       each job in jobs
         - const meta = [job.employment, job.location].filter(Boolean).join(' · ')
-        if job.sections.length || job.technologies.length
+        - const multiple = job.positions.length > 1
+        if multiple || job.positions[0].sections.length || job.positions[0].technologies.length
           details
             summary.job-heading
               +jobHeading(job)
@@ -73,38 +74,41 @@ main.inner
             .job-body
               if meta
                 p= meta
-              each section in job.sections
-                if section.title
-                  h3= section.title
-                if section.bullets.length
-                  ul
-                    each bullet in section.bullets
-                      li= bullet
-              if job.technologies.length
-                p= job.technologies.join(', ')
+              each position in job.positions
+                if multiple
+                  .position-heading
+                    h3= position.role
+                    span.period= position.period
+                each section in position.sections
+                  if section.title
+                    if multiple
+                      h4= section.title
+                    else
+                      h3= section.title
+                  if section.bullets.length
+                    ul
+                      each bullet in section.bullets
+                        li= bullet
+                if position.technologies.length
+                  p= position.technologies.join(', ')
         else
           article
             .job-heading
               +jobHeading(job)
             if meta
               p= meta
-      if earlier.length
-        details
-          summary.job-heading
-            span
-              strong= t('earlier')
-            i.plus(aria-hidden="true")
-          .job-body
-            ul
-              each entry in earlier
-                li
-                  - const start = entry.company && entry.url ? entry.text.indexOf(entry.company) : -1
-                  if start >= 0
-                    = entry.text.slice(0, start)
-                    +portfolioName(entry.company, entry.url, entry.icon)
-                    = entry.text.slice(start + entry.company.length)
-                  else
-                    = entry.text
+
+  section.band#independent-work
+    h2.section-title= t('independentWork')
+    .independent
+      each entry in independentWork
+        article
+          .position-heading
+            h3= entry.title
+            if entry.period
+              span.period= entry.period
+          p.meta= [entry.role, entry.location].filter(Boolean).join(' · ')
+          p= entry.description
 
   section.band#projects
     h2.section-title= t('projects')

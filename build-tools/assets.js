@@ -14,7 +14,8 @@ async function buildPdf(page) {
     author: page.profile.name,
     title: page.seo.resume.title,
     subject: page.seo.resume.description,
-    keywords: [...new Set([page.seo.resume.role, ...page.jobs.map(job => job.role), ...page.profile.domains,
+    keywords: [...new Set([page.seo.resume.role, ...page.jobs.flatMap(job => job.positions.map(position => position.role)),
+      ...page.independentWork.map(work => work.role), ...page.profile.domains,
       'TypeScript', 'Node.js', 'React', 'LLM', 'RAG'])]
   })
 }

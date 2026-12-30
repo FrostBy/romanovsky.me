@@ -1,7 +1,7 @@
 const SITE = 'https://romanovsky.me/'
 
 // Keep contact details, consent and source metadata out of both machine-readable CVs.
-function publicCv({ lang, profile, skills, jobs, earlier, education, certificates, projects, publications }) {
+function publicCv({ lang, profile, skills, jobs, independentWork, education, certificates, projects, publications }) {
   const { name, role, location, website, summary, qualifications, languages, domains } = profile
   const { linkedin, github, telegram, habr, flru } = profile.links
   const links = { linkedin, github, telegram }
@@ -11,13 +11,18 @@ function publicCv({ lang, profile, skills, jobs, earlier, education, certificate
     lang,
     profile: { name, role, location, website, links, summary, qualifications, languages, domains },
     skills: skills.map(({ label, items }) => ({ label, items })),
-    jobs: jobs.map(({ role, company, url, via, employment, location, period, start, end, sections, technologies }) => ({
-      role, company, url, employment, location, period, start, end,
+    jobs: jobs.map(({ company, url, via, employment, location, period, start, end, positions }) => ({
+      company, url, employment, location, period, start, end,
       via: via && { name: via.name, url: via.url },
-      sections: sections.map(({ title, bullets }) => ({ title, bullets })),
-      technologies
+      positions: positions.map(({ role, period, start, end, sections, technologies }) => ({
+        role, period, start, end,
+        sections: sections.map(({ title, bullets }) => ({ title, bullets })),
+        technologies
+      }))
     })),
-    earlier: earlier.map(({ text, company, url }) => ({ text, company, url })),
+    independentWork: independentWork.map(({ title, role, period, description, location, start, end }) => ({
+      title, role, period, description, location, start, end
+    })),
     education: education.map(({ school, url, location, degree, period, start, end }) => ({
       school, url, location, degree, period, start, end
     })),
@@ -57,19 +62,22 @@ function markdown(cv, t) {
   for (const job of cv.jobs) {
     const company = link(job.company, job.url)
     const via = job.via ? ` ${t('via')} ${link(job.via.name, job.via.url)}` : ''
-    sections.push(`### ${line(job.role, company + via)}`)
-    const details = line(job.period, job.employment, job.location)
+    sections.push(`### ${company}${via}`)
+    const details = line(job.positions.length > 1 && job.period, job.employment, job.location)
     if (details) sections.push(details)
-    for (const part of job.sections) {
-      if (part.title) sections.push(`#### ${part.title}`)
-      if (part.bullets.length) sections.push(list(part.bullets))
-    }
-    if (job.technologies.length) {
-      sections.push(`${t('technologies')}: ${job.technologies.join(', ')}`)
+    for (const position of job.positions) {
+      sections.push(`#### ${line(position.role, position.period)}`)
+      for (const part of position.sections) {
+        if (part.title) sections.push(`##### ${part.title}`)
+        if (part.bullets.length) sections.push(list(part.bullets))
+      }
+      if (position.technologies.length) {
+        sections.push(`${t('technologies')}: ${position.technologies.join(', ')}`)
+      }
     }
   }
-  section('earlier', list(cv.earlier.map(({ text, company, url }) =>
-    company && url ? text.replace(company, () => link(company, url)) : text)))
+  section('independentWork', cv.independentWork.map(({ title, role, period, description, location }) =>
+    [`### ${title}`, line(role, period, location), description].join('\n\n')).join('\n\n'))
   section('education', list(cv.education.map(({ degree, school, url, location, period }) =>
     line(degree, link(school, url), location, period))))
   section('certificates', list(cv.certificates.map(({ name, issuer, period, id, url }) =>
