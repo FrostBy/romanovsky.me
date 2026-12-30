@@ -11,11 +11,11 @@ function publicCv({ lang, profile, skills, jobs, independentWork, education, cer
     lang,
     profile: { name, role, location, website, links, summary, qualifications, languages, domains },
     skills: skills.map(({ label, items }) => ({ label, items })),
-    jobs: jobs.map(({ company, url, via, employment, location, period, start, end, positions }) => ({
+    jobs: jobs.map(({ company, url, employment, location, period, start, end, positions }) => ({
       company, url, employment, location, period, start, end,
-      via: via && { name: via.name, url: via.url },
-      positions: positions.map(({ role, period, start, end, sections, technologies }) => ({
-        role, period, start, end,
+      positions: positions.map(({ role, period, start, end, client, location, employment, sections, technologies }) => ({
+        role, period, start, end, location, employment,
+        client: client && { name: client.name, url: client.url },
         sections: sections.map(({ title, bullets }) => ({ title, bullets })),
         technologies
       }))
@@ -60,13 +60,14 @@ function markdown(cv, t) {
   section('domains', list(profile.domains))
   sections.push(`## ${t('experience')}`)
   for (const job of cv.jobs) {
-    const company = link(job.company, job.url)
-    const via = job.via ? ` ${t('via')} ${link(job.via.name, job.via.url)}` : ''
-    sections.push(`### ${company}${via}`)
+    sections.push(`### ${link(job.company, job.url)}`)
     const details = line(job.positions.length > 1 && job.period, job.employment, job.location)
     if (details) sections.push(details)
     for (const position of job.positions) {
-      sections.push(`#### ${line(position.role, position.period)}`)
+      const { client, employment, location } = position
+      sections.push(`#### ${line(position.role, client && link(client.name, client.url), position.period)}`)
+      const context = line(employment, location)
+      if (context) sections.push(context)
       for (const part of position.sections) {
         if (part.title) sections.push(`##### ${part.title}`)
         if (part.bullets.length) sections.push(list(part.bullets))

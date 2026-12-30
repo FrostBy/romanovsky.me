@@ -1,7 +1,6 @@
 {
   "about": "About",
   "experience": "Experience",
-  "via": "via",
   "projects": "Projects",
   "skills": "Skills",
   "terminal": "Terminal",
@@ -20,7 +19,7 @@
   "summary": "Summary",
   "qualifications": "Key qualifications",
   "languages": "Languages",
-  "domains": "Industries/domains",
+  "domains": "Industries and domains",
   "technologies": "Technologies",
   "independentWork": "Independent Work",
   "education": "Education",
@@ -38,16 +37,16 @@
   "seo": {
     "role": "AI Product Engineer & Technical Lead",
     "home": {
-      "description": "Vladislav Romanovsky builds AI products and backend systems with TypeScript, Node.js and React. Explore his work in fintech, healthcare, SaaS and gaming.",
-      "og": "From RAG search for small businesses to clinical software. Explore the projects and engineering work of Vladislav Romanovsky.",
-      "twitter": "AI applications, backend architecture and engineering leadership. Selected projects by Vladislav Romanovsky.",
-      "imageAlt": "Vladislav Romanovsky, AI Product Engineer and Technical Lead, with an illustrated portrait"
+      "description": "Vladislav Romanovsky builds AI products and web applications with TypeScript, Node.js and React. His projects span fintech, healthcare, SaaS and gaming.",
+      "og": "Vladislav Romanovsky designed a RAG search system for US small businesses and led Compassly’s migration to NestJS and React.",
+      "twitter": "Vladislav Romanovsky builds AI applications, designs backend systems and leads engineering teams.",
+      "imageAlt": "Illustrated portrait of Vladislav Romanovsky, AI Product Engineer and Technical Lead"
     },
     "resume": {
-      "description": "CV of Vladislav Romanovsky, technical lead, engineering manager, CTO and startup founder with 15+ years in software development and 8 years leading teams.",
-      "og": "Vladislav Romanovsky’s CV covers 15+ years in software engineering, from hands-on backend development to leading teams and building AI products.",
-      "twitter": "Read Vladislav Romanovsky’s CV, explore his experience and projects, or download the PDF.",
-      "imageAlt": "CV of Vladislav Romanovsky, AI Product Engineer and Technical Lead"
+      "description": "Vladislav Romanovsky’s CV. Technical lead, engineering manager, CTO and startup founder with 15+ years in software development and 8 years leading teams.",
+      "og": "Vladislav Romanovsky has led teams of up to 15 people. He builds AI applications for data analysis, CV processing and business automation.",
+      "twitter": "Explore Vladislav Romanovsky’s experience, projects and technical skills, or download his CV as a PDF.",
+      "imageAlt": "CV preview with a portrait of Vladislav Romanovsky, AI Product Engineer and Technical Lead"
     }
   }
 }

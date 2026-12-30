@@ -9,17 +9,7 @@ mixin portfolioName(name, url, icon)
       img.brand-icon(src='/assets/images/brands/' + icon alt="" width="24" height="24" loading="lazy")
     = name
 
-mixin jobHeading(job)
-  span
-    strong= job.positions.map(position => position.role).reverse().join(' → ')
-    if job.company
-      em
-        +portfolioName(job.company, job.url, job.icon)
-        if job.via
-          = ' ' + t('via') + ' '
-          +portfolioName(job.via.name, job.via.url, job.via.icon)
-  if job.period
-    span.period= job.period
+include _timeline.pug
 
 - const socials = { github: 'GitHub', linkedin: 'LinkedIn', telegram: 'Telegram' }
 - if (lang === 'ru') Object.assign(socials, { habr: t('habr'), flru: 'FL.ru' })
@@ -55,6 +45,7 @@ main.inner
                     use(href='/assets/images/icons.svg#' + key)
 
     .art
+      span#portrait-caption(hidden)= t('seo.home.imageAlt')
       include _portrait.svg
       each game in games
         a.egg(class=game.name.toLowerCase() href=game.url target="_blank" rel="noopener noreferrer" aria-label=game.name)
@@ -62,41 +53,7 @@ main.inner
 
   section.band#experience
     h2.section-title= t('experience')
-    .jobs
-      each job in jobs
-        - const meta = [job.employment, job.location].filter(Boolean).join(' · ')
-        - const multiple = job.positions.length > 1
-        if multiple || job.positions[0].sections.length || job.positions[0].technologies.length
-          details
-            summary.job-heading
-              +jobHeading(job)
-              i.plus(aria-hidden="true")
-            .job-body
-              if meta
-                p= meta
-              each position in job.positions
-                if multiple
-                  .position-heading
-                    h3= position.role
-                    span.period= position.period
-                each section in position.sections
-                  if section.title
-                    if multiple
-                      h4= section.title
-                    else
-                      h3= section.title
-                  if section.bullets.length
-                    ul
-                      each bullet in section.bullets
-                        li= bullet
-                if position.technologies.length
-                  p= position.technologies.join(', ')
-        else
-          article
-            .job-heading
-              +jobHeading(job)
-            if meta
-              p= meta
+    +timeline(true)
 
   section.band#independent-work
     h2.section-title= t('independentWork')

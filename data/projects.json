@@ -2,8 +2,8 @@
   {
     "name": "Compassly",
     "description": {
-      "en": "Migrated a clinical assessment platform from Next.js to NestJS and React. Turned a single-tenant application into a shared service with isolated data for each organisation.",
-      "ru": "Перенёс платформу для клинических оценок с Next.js на NestJS и React. Адаптировал приложение для нескольких организаций с изоляцией данных каждой из них."
+      "en": "Compassly is a SaaS platform for behavioral and mental health clinics. Clinicians use it to record sessions and track patient progress. I redesigned the platform so multiple clinics could use it while keeping each clinic’s data separate.",
+      "ru": "Compassly - SaaS-платформа для клиник психического здоровья и поведенческой терапии. Специалисты ведут записи о сеансах и следят за динамикой пациентов. Я адаптировал систему для нескольких клиник и изолировал данные каждой из них."
     },
     "technologies": [
       "NestJS",
@@ -13,14 +13,14 @@
       "Redis",
       "WebSockets"
     ],
-    "url": "https://www.compassly.com/",
-    "icon": "compassly.png"
+    "url": "https://compassly.io/",
+    "icon": "compassly-io.png"
   },
   {
     "name": "Next Street",
     "description": {
-      "en": "Designed a search system that helps US small businesses find loans, grants and training. It expands the query, ranks matching resources and generates a summary. Built a configurable form engine that cut the time to launch onboarding flows from weeks to hours.",
-      "ru": "Спроектировал поиск кредитов, грантов и учебных программ для малого бизнеса в США. Система дополняет запрос, ранжирует результаты и составляет краткую сводку. Разработал конструктор форм, который сократил запуск новых сценариев регистрации с недель до часов."
+      "en": "Built a form engine that cut the time to launch onboarding flows from weeks to hours. Designed RAG search to help US small businesses find loans, grants and training.",
+      "ru": "Создал конструктор форм, который сократил время запуска новых сценариев регистрации с нескольких недель до нескольких часов. Спроектировал RAG-поиск кредитов, грантов и учебных программ для малого бизнеса в США."
     },
     "technologies": [
       "OpenAI",
@@ -35,7 +35,7 @@
   {
     "name": "Broadcom · Tanzu Service Mesh",
     "description": {
-      "en": "As an external engineer for Broadcom, I built services to connect customer clusters to Tanzu Service Mesh, monitor them and manage their configuration.",
+      "en": "As part of an outsourced team for Broadcom, I built services to connect customer clusters to Tanzu Service Mesh, monitor them and manage their configuration.",
       "ru": "В аутсорсинговой команде для Broadcom разрабатывал сервисы подключения клиентских кластеров к Tanzu Service Mesh, их мониторинга и настройки."
     },
     "technologies": [
@@ -50,8 +50,8 @@
   {
     "name": "EPAM Anywhere",
     "description": {
-      "en": "Co-led the development of a browser extension that grew into an internal application for hiring, staffing and relocation. The tools saved EPAM up to $400,000 a year.",
-      "ru": "Вместе с командой развил браузерное расширение в полноценное внутреннее приложение для найма, подбора специалистов на проекты и релокации. Эти инструменты экономили EPAM до $400 тыс. в год."
+      "en": "Co-led an internal product from user interviews and a prototype to a browser extension and then a full application. At EPAM, the hiring, staffing and relocation tools I built saved up to $400,000 a year.",
+      "ru": "Руководил разработкой совместно с командой. Начали с интервью и прототипа, выпустили браузерное расширение и развили его во внутреннее приложение. Инструменты для найма, подбора сотрудников на проекты и релокации экономили EPAM до $400 тыс. в год."
     },
     "technologies": [
       "Node.js",
@@ -64,8 +64,8 @@
   {
     "name": "Vinewood",
     "description": {
-      "en": "Led development of a multiplayer role-playing game from planning to launch. Designed the client-server architecture, worked on game mechanics and coordinated developers, design, QA and game masters.",
-      "ru": "Руководил разработкой многопользовательской ролевой игры от планирования до запуска. Проектировал клиент-серверную архитектуру и игровые механики, координировал разработчиков, дизайнера, тестировщиков и гейм-мастеров."
+      "en": "Led development of a GTA V roleplay mode from planning to launch. Designed the client-server architecture and game mechanics, and coordinated developers, a designer, testers and game masters.",
+      "ru": "Руководил разработкой ролевого режима GTA V от планирования до запуска. Проектировал клиент-серверную архитектуру и игровые механики, координировал разработчиков, дизайнера, тестировщиков и гейм-мастеров."
     },
     "technologies": [
       "RAGE Multiplayer",
@@ -79,8 +79,8 @@
   {
     "name": "BattleGuru",
     "description": {
-      "en": "Founded an esports startup and raised pre-seed funding. Designed the architecture and data pipeline for models that predicted match outcomes with 80% accuracy and generated betting odds.",
-      "ru": "Основал киберспортивный стартап и привлёк инвестиции на стадии pre-seed. Спроектировал архитектуру и обработку данных для моделей, которые прогнозировали исходы матчей с точностью 80% и рассчитывали коэффициенты."
+      "en": "Founded an esports startup and raised pre-seed funding. Designed the architecture and data pipeline for a product that predicted match outcomes with 80% accuracy and generated betting odds.",
+      "ru": "Основал киберспортивный стартап и привлёк инвестиции на стадии pre-seed. Спроектировал архитектуру и конвейер данных для продукта, который прогнозировал исходы матчей с точностью 80% и рассчитывал коэффициенты."
     },
     "technologies": [
       "Python",

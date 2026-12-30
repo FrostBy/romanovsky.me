@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="portrait" viewBox="0 0 520 485" role="img" aria-label="Illustrated portrait of Vladislav Romanovsky">
+<svg xmlns="http://www.w3.org/2000/svg" class="portrait" viewBox="0 0 520 485" role="img" aria-labelledby="portrait-caption">
 <defs>
 <clipPath id="crop"><path d="M25 0H500V246A237 218 0 0 1 25 246Z"/></clipPath>
 <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#121929" opacity=".22"/></pattern>

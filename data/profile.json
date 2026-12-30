@@ -5,7 +5,7 @@
   },
   "role": {
     "en": "AI Product Engineer | Technical Lead | TypeScript, Node.js, React | LLMs, RAG & Automation",
-    "ru": "AI Product Engineer | Технический лидер | TypeScript, Node.js, React | LLM, RAG и автоматизация"
+    "ru": "Инженер ИИ-продуктов | Техлид | TypeScript, Node.js, React | LLM, RAG и автоматизация"
   },
   "location": {
     "en": "Minsk, Belarus",
@@ -22,37 +22,41 @@
   "summary": [
     {
       "en": "I'm a software engineer and technical lead with 15+ years in development and 8 years in engineering management. I specialise in backend architecture and development, with experience across the full stack.",
-      "ru": "Я разработчик и технический лидер. Более 15 лет занимаюсь разработкой ПО, 8 лет управляю инженерными командами. Специализируюсь на архитектуре и разработке бэкенда, работаю и с фронтендом."
+      "ru": "Я разработчик и техлид. Более 15 лет занимаюсь разработкой ПО, 8 лет управляю инженерными командами. Специализируюсь на архитектуре и разработке бэкенда, работаю и с фронтендом."
     },
     {
       "en": "I've founded and run businesses, combining product ownership, metrics, team leadership and hands-on development. I work directly with clients and product teams, taking responsibility for technical decisions and delivery.",
-      "ru": "Основывал компании и управлял ими. Отвечал за продукт и его метрики, руководил командами и сам писал код. Работаю напрямую с клиентами и продуктовыми командами, принимаю технические решения и отвечаю за выпуск продукта."
+      "ru": "Основывал компании и руководил ими. Отвечал за продукт и его метрики, управлял командами и сам писал код. Работаю напрямую с клиентами и продуктовыми командами, отвечаю за технические решения и выпуск продукта."
     },
     {
       "en": "I build AI applications for data analytics, CV processing and business automation, including assistants and RAG search with query enrichment and evals. I develop custom agent harnesses for multi-agent workflows and LLM orchestration. My experience also covers predictive systems and image/video/audio generation pipelines.",
-      "ru": "Создаю ИИ-приложения для аналитики данных, обработки резюме и автоматизации бизнеса, в том числе ассистентов и RAG-поиск с обогащением запросов и оценкой качества. Разрабатываю инструменты для совместной работы нескольких агентов и оркестрации языковых моделей. Также работал с прогнозными системами и автоматизацией генерации изображений, видео и аудио."
+      "ru": "Создаю ИИ-приложения для анализа данных, обработки резюме и автоматизации бизнеса. Разрабатываю ассистентов и RAG-поиск с обогащением запросов и оценкой качества. Пишу инструменты для совместной работы нескольких агентов и управления языковыми моделями. Также работал с прогнозными системами и автоматизировал генерацию изображений, видео и аудио."
+    },
+    {
+      "en": "Core stack: TypeScript, Node.js, NestJS, React, PostgreSQL, Redis.",
+      "ru": "Основной стек: TypeScript, Node.js, NestJS, React, PostgreSQL, Redis."
     }
   ],
   "qualifications": [
     {
-      "en": "Leadership & Team Management: Led cross-functional teams of up to 15, driving delivery and engineering culture through Management 3.0, DORA, and SPACE frameworks.",
-      "ru": "Лидерство и управление командами: руководил кросс-функциональными командами до 15 человек, применял Management 3.0, DORA и SPACE для организации поставки продуктов и развития инженерной культуры."
+      "en": "Led cross-functional teams of up to 15 people. Used Management 3.0, DORA and SPACE to guide software delivery and develop the team's engineering culture.",
+      "ru": "Руководил кросс-функциональными командами до 15 человек. Применял Management 3.0, DORA и SPACE, чтобы организовать выпуск ПО и развивать инженерную культуру в команде."
     },
     {
-      "en": "Engineering Excellence: 15+ years across full SDLC with focus on back-end architecture, DDD, and event-driven systems.",
-      "ru": "Инженерная экспертиза: 15+ лет работы на всех этапах жизненного цикла ПО. Основные направления - архитектура бэкенда, предметно-ориентированное проектирование (DDD) и событийные системы."
+      "en": "Over 15 years of experience across the full software development lifecycle (SDLC), with a focus on backend architecture, domain-driven design (DDD) and event-driven systems.",
+      "ru": "Более 15 лет работаю на всех этапах жизненного цикла ПО (SDLC). Специализируюсь на архитектуре бэкенда, предметно-ориентированном проектировании (DDD) и системах с событийной архитектурой."
     },
     {
-      "en": "Operations & Hiring: Former Operations and Hiring Manager at EPAM Anywhere — built hiring pipelines and optimized engineering processes.",
-      "ru": "Операционное управление и найм: в должности руководителя операционной деятельности и найма в EPAM Anywhere выстроил процессы подбора сотрудников и оптимизировал процессы разработки."
+      "en": "As Operations and Hiring Manager at EPAM Anywhere, I built hiring pipelines and improved engineering processes.",
+      "ru": "В EPAM Anywhere руководил операционной деятельностью и наймом. Выстроил систему подбора сотрудников и улучшил процессы разработки."
     },
     {
-      "en": "Project Management: Delivered software products on time using Agile (Scrum, Kanban) with hands-on technical involvement.",
-      "ru": "Управление проектами: выпускал программные продукты в срок, применял Agile (Scrum, Kanban) и лично участвовал в разработке."
+      "en": "Managed software projects using Agile methods (Scrum and Kanban), contributed directly to development and delivered products on time.",
+      "ru": "Управлял проектами по разработке ПО с применением Agile (Scrum и Kanban). Лично участвовал в разработке и выпускал продукты в срок."
     },
     {
-      "en": "AI-Augmented Development: Accelerating delivery with agentic coding tools (Claude Code, Cursor, Copilot), prompt engineering, and multi-agent workflows.",
-      "ru": "Разработка с помощью ИИ: ускоряю выпуск продуктов с помощью ИИ-агентов для работы с кодом (Claude Code, Cursor, Copilot), промпт-инжиниринга и совместной работы нескольких агентов."
+      "en": "I use coding agents (Claude Code, Cursor and Copilot), prompt engineering and multi-agent workflows to speed up software delivery.",
+      "ru": "Ускоряю разработку и выпуск ПО с помощью ИИ-агентов для работы с кодом (Claude Code, Cursor и Copilot). Применяю промпт-инжиниринг и организую совместную работу нескольких агентов."
     }
   ],
   "languages": [
@@ -74,7 +78,7 @@
     },
     {
       "en": "Ukrainian - Limited working proficiency",
-      "ru": "Украинский - продвинутое владение"
+      "ru": "Украинский - на рабочем уровне с ограничениями"
     }
   ],
   "domains": [

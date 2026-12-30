@@ -67,7 +67,8 @@ function pageData(lang) {
     }
     job.positions.sort((a, b) => b.start.localeCompare(a.start))
     job.start = job.positions.at(-1).start
-    job.end = job.positions[0].end
+    const ends = job.positions.map(position => position.end)
+    job.end = ends.includes(null) ? null : ends.sort().at(-1)
     job.period = period(job)
   }
   page.jobs.sort((a, b) => b.start.localeCompare(a.start))
@@ -93,9 +94,9 @@ function pageData(lang) {
       dateStyle: 'long', timeZone: 'UTC'
     }).format(new Date(publication.date))
   }
-  const employers = page.jobs.map(job => job.via).filter(Boolean)
-  for (const company of employers) requireFields(company, ['name', 'url'])
-  for (const item of [...page.projects, ...page.games, ...page.jobs, ...employers,
+  const clients = page.jobs.flatMap(job => job.positions.map(position => position.client)).filter(Boolean)
+  for (const client of clients) requireFields(client, ['name', 'url', 'icon'])
+  for (const item of [...page.projects, ...page.games, ...page.jobs, ...clients,
     ...page.education, ...page.publications, ...page.certificates]) {
     if (item.url && new URL(item.url).protocol !== 'https:') throw new Error('Invalid external URL')
   }

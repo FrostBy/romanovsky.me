@@ -1,3 +1,5 @@
+include _timeline.pug
+
 mixin cvLink(label, url)
   if url
     a(href=url)= label
@@ -45,29 +47,7 @@ main.cv
   .cv__page.cv__career
     section
       h2= t('experience')
-      each job, index in jobs
-        article(class=index === 4 ? 'cv__continuation' : null)
-          .cv__heading
-            h3
-              +cvLink(job.company, job.url)
-              if job.via
-                = ' ' + t('via') + ' '
-                +cvLink(job.via.name, job.via.url)
-            if job.location || job.employment
-              span= [job.location, job.employment].filter(Boolean).join(' · ')
-          each position in job.positions
-            .cv__position
-              .cv__heading
-                strong= position.role
-                span= position.period
-              each part in position.sections
-                if part.title
-                  h4= part.title
-                if part.bullets.length
-                  ul
-                    each bullet in part.bullets
-                      li= bullet
-              +cvStack(position.technologies)
+      +timeline(false)
 
   .cv__page.cv__additional
     section

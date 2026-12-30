@@ -1,0 +1,74 @@
+mixin timelineLink(name, url)
+  if url
+    a(href=url target="_blank" rel="noopener noreferrer")= name
+  else
+    = name
+
+mixin companyMark(icon)
+  if icon && !printPdf
+    img(src='/assets/images/brands/' + icon width="44" height="44" alt="" loading="lazy")
+
+mixin firm(job)
+  span.firm
+    span.mark
+      +companyMark(job.icon)
+    span.identity
+      span.company
+        +timelineLink(job.company, job.url)
+      if job.location || job.employment
+        span.company-meta= [job.location, job.employment].filter(Boolean).join(' · ')
+    span.when= job.period
+
+mixin roleLine(position, multiple, expandable)
+  span.role-line
+    span.timeline-role
+      strong= position.role
+      if position.client
+        span.client
+          +companyMark(position.client.icon)
+          +timelineLink(position.client.name, position.client.url)
+      if position.location || position.employment
+        span.jobtype= [position.location, position.employment].filter(Boolean).join(' · ')
+    if multiple
+      span.when= position.period
+    if expandable
+      svg.chevron(viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+        path(d="M5 8l5 5 5-5")
+
+mixin positionBody(position)
+  .role-copy
+    each part in position.sections
+      if part.title
+        h4= part.title
+      ul
+        each bullet in part.bullets
+          li= bullet
+    if position.technologies.length
+      p.cv__stack
+        if isCv || printPdf
+          strong= t('technologies') + ': '
+        = position.technologies.join(', ')
+
+mixin timeline(collapsible)
+  .timeline
+    each job in jobs
+      - const multiple = job.positions.length > 1
+      article.employer(class=[multiple ? 'grouped' : 'single', !collapsible && job.company === 'EPAM Systems' ? 'cv__continuation' : null])
+        if multiple
+          +firm(job)
+        each position in job.positions
+          - const hasBody = position.sections.length || position.technologies.length
+          if collapsible && hasBody
+            details.timeline-row
+              summary
+                if !multiple
+                  +firm(job)
+                +roleLine(position, multiple, true)
+              +positionBody(position)
+          else
+            .timeline-row
+              if !multiple
+                +firm(job)
+              +roleLine(position, multiple, false)
+              if hasBody
+                +positionBody(position)

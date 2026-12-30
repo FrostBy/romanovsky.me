@@ -126,12 +126,6 @@
   }
 
   @media screen {
-    &__position {
-      margin-top: .2em;
-
-      & + & { margin-top: 1.1em; }
-    }
-
     &__independent {
       p { margin-top: .35em; }
       & + & { margin-top: 1em; }
@@ -255,7 +249,7 @@
       line-height: 1.13;
 
       article + article:not(.cv__continuation),
-      .cv__position + .cv__position {
+      .timeline-row + .timeline-row {
         margin-top: 4pt;
       }
 
