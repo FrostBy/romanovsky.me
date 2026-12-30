@@ -1,7 +1,9 @@
 const KONAMI = 'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a'.split(' ')
+const HELP = 'whoami   skills   projects   secret   clear   sudo   su'
+const ROOT_HELP = HELP + '\nroot   exit   rm -rf /'
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-async function playReboot(command) {
+async function playReboot(commandLine) {
   const screen = document.querySelector('#screen')
   const strip = screen.querySelector('.strip')
   const events = screen.querySelector('.events')
@@ -15,7 +17,7 @@ async function playReboot(command) {
     label.textContent = link.textContent
     strip.append(label)
   }
-  events.textContent = '$ ' + command + '\n'
+  events.textContent = commandLine + '\n'
   screen.showModal()
   try {
     screen.querySelector('.face').append(portrait)
@@ -54,10 +56,18 @@ export function initTerminal() {
   const screen = document.querySelector('#screen')
   const log = dialog.querySelector('#log')
   const field = dialog.querySelector('#command')
-  const prompt = log.textContent
+  const greeting = log.textContent
+  const prompt = dialog.querySelector('label[for="command"]')
+  const userPrompt = prompt.textContent
+  let isRoot = false
+  function setRoot(active) {
+    isRoot = active
+    prompt.textContent = active ? 'root:~#' : userPrompt
+  }
+
   const toggleSecret = () => document.documentElement.classList.toggle('alt')
   const commands = {
-    help: 'whoami   skills   projects   secret   clear',
+    sudo: dialog.dataset.sudo,
     whoami: document.querySelector('.logo').getAttribute('aria-label') + ' · ' + document.querySelector('.role').textContent,
     skills: [...document.querySelectorAll('.skills dd')].map(el => el.textContent).join(' · '),
     projects: [...document.querySelectorAll('.work h3')].map(el => el.textContent.trim()).join(' · '),
@@ -86,22 +96,44 @@ export function initTerminal() {
   screen.addEventListener('cancel', event => event.preventDefault())
   dialog.querySelector('form').addEventListener('submit', event => {
     event.preventDefault()
-    const command = field.value.trim().toLowerCase()
+    const input = field.value.trim().toLowerCase().replace(/\s+/g, ' ')
     field.value = ''
-    if (!command || !dialog.open) return
-    if (/^rm\s+-rf(?:\s+(?:\/|\/?\*{1,2}))?$/.test(command)) {
+    if (!input || !dialog.open) return
+
+    const line = (isRoot ? '# ' : '$ ') + input
+    const sudo = input.startsWith('sudo ')
+    const command = sudo ? input.slice(5) : input
+    const elevated = isRoot || sudo
+
+    if (elevated && /^rm -rf(?: (?:\/|\/?\*{1,2}))?$/.test(command)) {
       dialog.close()
-      log.textContent = prompt
-      playReboot(command)
+      setRoot(false)
+      log.textContent = greeting
+      playReboot(line)
       return
     }
     if (command === 'clear') {
       log.textContent = ''
       return
     }
-    if (command === 'secret') toggleSecret()
-    const response = Object.hasOwn(commands, command) ? commands[command] : dialog.dataset.unknown
-    log.append((log.textContent ? '\n' : '') + '$ ' + command + '\n' + response)
+    let response
+    if (['su', 'su root', 'root'].includes(command) || input === 'sudo -i') {
+      setRoot(true)
+    } else if (command === 'exit' && isRoot) {
+      setRoot(false)
+    } else if (command === 'help') {
+      response = elevated ? ROOT_HELP : HELP
+    } else if (command === 'whoami' && elevated) {
+      response = 'root'
+    } else if (command === 'rm' || command.startsWith('rm ')) {
+      response = elevated ? 'rm -rf /' : dialog.dataset.denied
+    } else {
+      if (command === 'secret') toggleSecret()
+      response = Object.hasOwn(commands, command) ? commands[command] : dialog.dataset.unknown
+    }
+
+    log.append((log.hasChildNodes() ? '\n' : '') + line)
+    if (response) log.append('\n' + response)
     log.scrollTop = log.scrollHeight
   })
 }

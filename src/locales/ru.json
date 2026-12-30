@@ -8,6 +8,8 @@
   "terminalClose": "Закрыть",
   "terminalPrompt": "Введи help для списка команд.",
   "terminalUnknown": "Неизвестная команда. Введи help.",
+  "terminalDenied": "Доступ запрещён. Попробуй sudo.",
+  "terminalSudo": "Использование: sudo <команда>\nПопробуй sudo help, sudo su или sudo -i.",
   "terminalRemoved": "удалено",
   "terminalReboot": "Перезагрузка...",
   "contact": "Контакты",

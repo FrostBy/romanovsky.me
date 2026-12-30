@@ -8,6 +8,8 @@
   "terminalClose": "Close",
   "terminalPrompt": "Type help to list commands.",
   "terminalUnknown": "Unknown command. Type help.",
+  "terminalDenied": "Permission denied. Try sudo.",
+  "terminalSudo": "Usage: sudo <command>\nTry sudo help, sudo su or sudo -i.",
   "terminalRemoved": "removed",
   "terminalReboot": "Rebooting...",
   "contact": "Contact",

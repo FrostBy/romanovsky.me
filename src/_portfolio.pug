@@ -143,7 +143,12 @@ footer.inner.foot
   span © #{profile.name}
   a(href="#about") #{t('backToTop')} ↑
 
-dialog#term(aria-labelledby="terminal-title" data-unknown=t('terminalUnknown'))
+dialog#term(
+  aria-labelledby="terminal-title"
+  data-unknown=t('terminalUnknown')
+  data-denied=t('terminalDenied')
+  data-sudo=t('terminalSudo')
+)
   .modalhead
     h2#terminal-title= t('terminal')
     button.close(type="button" aria-label=t('terminalClose')) ×
